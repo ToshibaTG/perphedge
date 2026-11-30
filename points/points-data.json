@@ -1,6 +1,6 @@
 {
  "updated": "2026-11-30",
- "next_drop_utc": "2026-11-20T12:30:00Z",
+ "next_drop_utc": "2026-12-04T12:30:00Z",
  "this_week": {
   "week_start": "2026-11-27",
   "hedge_directions": [
@@ -19,9 +19,12 @@
   ],
   "earnings_boosted": [],
   "changes": [
-   "All markets: Short RH / Long Core (directions updated Nov 30)."
+   "W16 (Nov 27–Dec 3): all categories receive the 2.5x hedge boost for Short RH / Long Core.",
+   "Crypto changed direction vs W15. Commodities, ETFs, equities and pre-IPO keep Short RH / Long Core.",
+   "135,000 points distributed on Nov 27 (+5,000 vs Nov 20).",
+   "No confirmed list of earnings-boosted tickers for W16 has been added yet."
   ],
-  "source_url": "https://t.me/lighter_announcements"
+  "source_url": "https://t.me/lighter_announcements/495"
  },
  "hedge_weeks": [
   {
@@ -85,6 +88,26 @@
    "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
   },
   {
+   "week": "W15",
+   "week_start": "2026-11-20",
+   "week_end": "2026-11-26",
+   "hedge_directions": [
+    {
+     "category": "Crypto",
+     "boost_pair": "Long RH / Short Core"
+    },
+    {
+     "category": "Commodities, ETFs",
+     "boost_pair": "Short RH / Long Core"
+    },
+    {
+     "category": "Pre-IPO, Equities",
+     "boost_pair": "Short RH / Long Core"
+    }
+   ],
+   "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
+  },
+  {
    "week": "W16",
    "week_start": "2026-11-27",
    "week_end": "2026-12-03",
@@ -101,7 +124,8 @@
      "category": "Pre-IPO, Equities",
      "boost_pair": "Short RH / Long Core"
     }
-   ]
+   ],
+   "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
   }
  ],
  "earnings": [
@@ -200,8 +224,15 @@
   },
   {
    "date": "2026-11-20",
-   "pool": null,
-   "expected": 130000
+   "pool": 130000,
+   "note": "ANT and ANT/USDG get extra weight; collateral, new-listing and earnings boosts continue; hedge directions updated for some categories.",
+   "src": "https://t.me/lighter_announcements/489"
+  },
+  {
+   "date": "2026-11-27",
+   "pool": 135000,
+   "note": "Hedge boosts continue; W16: Short RH / Long Core across all categories (official rules).",
+   "src": "https://t.me/lighter_announcements/495"
   }
  ],
  "our_results": [
@@ -232,10 +263,29 @@
   {
    "week": "Nov 6–12",
    "account": "Standard",
-   "live": null,
-   "weekly": null,
-   "multiplier": null,
-   "usd_per_point": null
+   "live": 11.873,
+   "weekly": 163,
+   "multiplier": 13.7,
+   "usd_per_point": 2.69,
+   "total": 174.88
+  },
+  {
+   "week": "Nov 13–19",
+   "account": "—",
+   "live": 9.231,
+   "weekly": 155.99,
+   "total": 165.22,
+   "multiplier": 16.9,
+   "usd_per_point": 1.82
+  },
+  {
+   "week": "Nov 20–26",
+   "account": "—",
+   "live": 7.93,
+   "weekly": 133.16,
+   "total": 141.08,
+   "multiplier": 16.8,
+   "usd_per_point": 3.82
   }
  ],
  "community_cpp": {
