@@ -1,33 +1,27 @@
 {
- "updated": "2026-11-13",
+ "updated": "2026-11-30",
  "next_drop_utc": "2026-11-20T12:30:00Z",
  "this_week": {
-  "week_start": "2026-11-13",
+  "week_start": "2026-11-27",
   "hedge_directions": [
    {
     "category": "Crypto",
-    "boost_pair": "Long RH / Short Core"
+    "boost_pair": "Short RH / Long Core"
    },
    {
     "category": "Commodities, ETFs",
-    "boost_pair": "Long RH / Short Core"
+    "boost_pair": "Short RH / Long Core"
    },
    {
     "category": "Pre-IPO, Equities",
-    "boost_pair": "Long RH / Short Core"
+    "boost_pair": "Short RH / Long Core"
    }
   ],
-  "earnings_boosted": [
-   "NVDA",
-   "BABA"
-  ],
+  "earnings_boosted": [],
   "changes": [
-   "W14 (Nov 13–19): 2.5x hedge boost stays Long RH / Short Core for ALL markets, incl. stocks and pre-IPO (same as W13)",
-   "125,000 points distributed on Nov 13 (+5k)",
-   "Collateral boost continues: live points for using assets other than USDG as collateral and margin",
-   "Earnings boost (weekly points) per docs: NVDA (Nov 17, after close) and BABA (Nov 19, before open, time expected) report inside W14, so these markets are boosted. Nov 13 post does not mention it, docs still list it as current (checked 2026-11-13)"
+   "All markets: Short RH / Long Core (directions updated Nov 30)."
   ],
-  "source_url": "https://t.me/lighter_announcements/481"
+  "source_url": "https://t.me/lighter_announcements"
  },
  "hedge_weeks": [
   {
@@ -89,6 +83,25 @@
     }
    ],
    "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
+  },
+  {
+   "week": "W16",
+   "week_start": "2026-11-27",
+   "week_end": "2026-12-03",
+   "hedge_directions": [
+    {
+     "category": "Crypto",
+     "boost_pair": "Short RH / Long Core"
+    },
+    {
+     "category": "Commodities, ETFs",
+     "boost_pair": "Short RH / Long Core"
+    },
+    {
+     "category": "Pre-IPO, Equities",
+     "boost_pair": "Short RH / Long Core"
+    }
+   ]
   }
  ],
  "earnings": [
