@@ -166,6 +166,39 @@ tr.next td{color:var(--muted);font-style:italic}
 .dc-selected td:first-child{color:var(--accent);font-weight:600}
 .dropcalc .btn:disabled{opacity:.5;cursor:default}
 @media(max-width:720px){.dc-layout{grid-template-columns:minmax(0,1fr);gap:20px}.dc-heading{margin-bottom:16px}.dc-heading h2{font-size:22px}.dc-result{padding:18px}.dc-value{font-size:36px}.dc-pool{font-size:12px}.dc-scenarios table{min-width:570px}}
+/* A blue gradient belongs to the calculator only; the site's palette is retained. */
+.dropcalc{--bg:#f4f8ff;--panel:#edf4ff;--fg:#142640;--muted:#526984;--line:#cbd9ed;--hover:#e1edff;--accent:#2563b6;--good:#2563b6;background:radial-gradient(ellipse at 100% 0,rgba(105,161,239,.18),transparent 65%),linear-gradient(145deg,#f7faff,#eaf1fc)}
+:root[data-theme="dark"] .dropcalc{--bg:#0e1a2c;--panel:#112039;--fg:#e5edf9;--muted:#9baec8;--line:#2a3e5a;--hover:#192f4e;--accent:#77b1ff;--good:#77b1ff;background:radial-gradient(ellipse at 100% 0,rgba(54,111,200,.22),transparent 60%),linear-gradient(145deg,#142641,#0c1729)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .dropcalc{--bg:#0e1a2c;--panel:#112039;--fg:#e5edf9;--muted:#9baec8;--line:#2a3e5a;--hover:#192f4e;--accent:#77b1ff;--good:#77b1ff;background:radial-gradient(ellipse at 100% 0,rgba(54,111,200,.22),transparent 60%),linear-gradient(145deg,#142641,#0c1729)}}
+.dropcalc{color:var(--fg)}
+.dc-forecast{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:24px;background:var(--bg)}
+.dc-check{display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:600;cursor:pointer}
+.dc-check input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:var(--accent)}
+.dc-forecast-note{margin:8px 0 0 28px}
+.dc-forecast-controls{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(0,1.35fr);gap:24px;margin-top:18px}
+.dc-date-field label{display:block;font-size:14px;color:var(--muted);margin-bottom:7px}
+.dc-date-field input{width:100%;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:10px 12px;border-radius:8px;font:500 16px var(--mono);color-scheme:inherit}
+.dc-forecast-rule{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px}
+.dc-forecast-rule>span:first-child{color:var(--accent)}
+.dc-forecast-rule strong{font:500 17px var(--mono);overflow-wrap:anywhere}
+#d-forecast-explainer{margin-top:12px}
+.dc-fields input:disabled{opacity:.7;cursor:default}
+.dc-timeline{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.dc-timeline summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;font-size:16px;font-weight:600;color:var(--accent)}
+.dc-timeline summary::before{content:'+';font:500 20px var(--mono)}
+.dc-timeline[open] summary::before{content:'−'}
+.dc-timeline summary>span:first-child{flex:1}
+#d-timeline-count{font:400 12px var(--mono);color:var(--muted);text-align:right}
+.dc-timeline-scroll{overflow:auto;max-height:430px;margin-top:12px;border:1px solid var(--line);border-radius:8px;overscroll-behavior:contain}
+.dc-timeline table{min-width:880px}
+.dc-timeline th{position:sticky;top:0;background:var(--bg);z-index:1}
+.dc-timeline td{white-space:nowrap}
+.dc-timeline tr[data-kind="forecast"] td{color:var(--muted)}
+.dc-timeline tr:last-child{background:var(--hover)}
+.dc-timeline tr:last-child td{color:var(--accent);font-weight:600}
+.dc-timeline td:nth-child(2){font-size:12px}
+.dc-forecast-error{color:var(--bad)}
+@media(max-width:720px){.dc-forecast{padding:12px}.dc-forecast-controls{grid-template-columns:minmax(0,1fr);gap:14px}.dc-timeline summary{flex-wrap:wrap;gap:8px}.dc-timeline summary>span:first-child{min-width:180px}#d-timeline-count{padding-left:22px;flex-basis:100%;text-align:left}}
 
 </style>
 </head>
@@ -204,6 +237,15 @@ tr.next td{color:var(--muted);font-style:italic}
 
   <section class="card dropcalc" id="drop" aria-labelledby="drop-title">
     <div class="dc-heading"><div><h2 id="drop-title" data-drop-text="title">Drop calculator</h2><p data-drop-text="intro">Estimate your weekly points in LIT and dollars.</p></div><span class="dc-pool" data-drop-text="pool">Reward pool · 11,000,000 LIT</span></div>
+    <div class="dc-forecast">
+      <label class="dc-check" for="d-forecast"><input id="d-forecast" type="checkbox" checked aria-controls="d-forecast-controls d-timeline"><span data-drop-text="forecastMode">Calculate total points by week</span></label>
+      <p class="dc-hint dc-forecast-note" data-drop-text="liveNote">Live points are not included in this calculation.</p>
+      <div id="d-forecast-controls" class="dc-forecast-controls">
+        <div class="dc-date-field"><label for="d-until" data-drop-text="until">Forecast through</label><input id="d-until" type="date" min="2026-12-04" max="2027-08-31" value="2027-08-31"><p id="d-forecast-error" class="dc-invalid" role="status" hidden></p></div>
+        <div class="dc-forecast-rule"><span data-drop-text="weeklyStep">Each weekly drop grows by 5,000 points</span><strong id="d-forecast-baseline">—</strong><span id="d-forecast-snapshot" class="dc-hint"></span></div>
+      </div>
+      <p class="dc-hint" id="d-forecast-explainer" data-drop-text="forecastHint">Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.</p>
+    </div>
     <div class="dc-layout">
       <div class="dc-fields">
         <label for="d-points" data-drop-text="points">Your weekly points</label>
@@ -232,7 +274,8 @@ tr.next td{color:var(--muted);font-style:italic}
       </div>
     </div>
     <div class="dc-scenarios"><h3 data-drop-text="scenarios">Compare total-points scenarios</h3><div class="tw"><table><thead><tr><th data-drop-text="scenarioTotal">Total weekly points</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="tokens">Your LIT</th><th class="n" data-drop-text="estimate">Estimated value</th></tr></thead><tbody id="d-scenarios"></tbody></table></div></div>
-    <span class="wm">PerpHedge · v2.9.9</span>
+    <details id="d-timeline" class="dc-timeline"><summary><span data-drop-text="timeline">Weekly history and forecast</span><span id="d-timeline-count"></span></summary><p class="dc-hint" data-drop-text="timelineHint">Friday drops through the selected date. Confirmed history is separate from the forecast.</p><div class="dc-timeline-scroll"><table><thead><tr><th data-drop-text="date">Date</th><th data-drop-text="status">Status</th><th class="n" data-drop-text="weeklyDrop">Weekly drop</th><th class="n" data-drop-text="runningTotal">Total points issued</th><th class="n" data-drop-text="litPerPoint">LIT per point</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="estimate">Estimated drop value</th></tr></thead><tbody id="d-weekly-rows"></tbody></table></div></details>
+    <span class="wm">PerpHedge · v2.9.10</span>
   </section>
 
   <section class="follow">
@@ -472,7 +515,7 @@ document.getElementById('copy').onclick=function(){
 
 applyLang();
 fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function(j){ DATA=j; render(); setInterval(tick,30000); })
+  .then(function(j){ DATA=j; render(); document.dispatchEvent(new CustomEvent("perphedge:points-data",{detail:j})); setInterval(tick,30000); })
   .catch(function(){ var e=document.getElementById('err'); e.textContent=t('err'); e.hidden=false; });
 })();
 </script>
@@ -486,6 +529,8 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     ru:{nav:'Калькулятор дропа',title:'Калькулятор дропа',intro:'Оцените свои недельные поинты в LIT и долларах.',pool:'Пул наград · 11 000 000 LIT',points:'Ваши недельные поинты',price:'Цена LIT, $',current:'Подставить текущую цену LIT',total:'Всего недельных поинтов у всех',cost:'Ваши затраты, $ · необязательно',costHint:'Укажите затраты на спреды, комиссии и фандинг, чтобы увидеть результат после расходов.',estimate:'Оценка стоимости дропа',tokens:'Ваши LIT',perPoint:'Стоимость поинта',litPerPoint:'LIT за поинт',net:'За вычетом ваших затрат',liveNote:'Live-поинты в расчёте не учитываются.',assumption:'Сценарная оценка: пул распределяется пропорционально недельным поинтам. Общее число поинтов и цена LIT задаются вами; итоговое распределение может отличаться.',download:'Скачать карточку',scenarios:'Сравнение сценариев по общему числу поинтов',scenarioTotal:'Всего недельных поинтов',selected:'ваш сценарий',invalid:'Проверьте значения: поинты и затраты не могут быть отрицательными, а общее число поинтов должно быть не меньше ваших и больше нуля.',loading:'Получаю цену LIT…',priceError:'Цена недоступна. Можно ввести её вручную.',priceReady:'Цена LIT из публичного API Lighter · ',downloadError:'Не удалось скачать карточку. Попробуйте ещё раз.'},
     en:{nav:'Drop calculator',title:'Drop calculator',intro:'Estimate your weekly points in LIT and dollars.',pool:'Reward pool · 11,000,000 LIT',points:'Your weekly points',price:'LIT price, $',current:'Use current LIT price',total:"All participants’ weekly points",cost:'Your costs, $ · optional',costHint:'Enter spread costs, fees and funding to see the result after costs.',estimate:'Estimated drop value',tokens:'Your LIT',perPoint:'Value per point',litPerPoint:'LIT per point',net:'After your costs',liveNote:'Live points are not included in this calculation.',assumption:'Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.',download:'Download card',scenarios:'Compare total-points scenarios',scenarioTotal:'Total weekly points',selected:'your scenario',invalid:'Check the values: points and costs cannot be negative, and total points must be positive and at least as large as your points.',loading:'Loading LIT price…',priceError:'Price unavailable. You can enter it manually.',priceReady:'LIT price from the public Lighter API · ',downloadError:'Could not download the card. Please try again.'}
   };
+  Object.assign(words.ru,{forecastMode:'Рассчитать общее количество по неделям',until:'Рассчитать по дату включительно',weeklyStep:'Каждая следующая раздача на 5 000 поинтов больше',forecastHint:'Будущие раздачи — прогноз. Пул 11 млн LIT и ваши поинты остаются фиксированными; общее количество поинтов растёт.',timeline:'По неделям: история и прогноз',timelineHint:'Пятничные раздачи не позднее выбранной даты. Подтверждённая история отделена от прогноза.',date:'Дата',status:'Статус',weeklyDrop:'Раздача поинтов',runningTotal:'Всего выпущено',fact:'Факт',forecast:'Прогноз',confirmed:'Уже выдано',pointsUnit:'поинтов',drops:'раздач',lastDrop:'Последняя подтверждённая раздача',dateError:'Выберите дату от последней подтверждённой раздачи до 31 августа 2027 года.',historyMissing:'Нет подтверждённой истории для прогноза.',through:'Прогноз по',historyRows:'факт',forecastRows:'прогноз'});
+  Object.assign(words.en,{forecastMode:'Calculate total points by week',until:'Include drops through',weeklyStep:'Each weekly drop grows by 5,000 points',forecastHint:'Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.',timeline:'Weekly history and forecast',timelineHint:'Friday drops through the selected date. Confirmed history is separate from the forecast.',date:'Date',status:'Status',weeklyDrop:'Weekly drop',runningTotal:'Total points issued',fact:'Confirmed',forecast:'Forecast',confirmed:'Already issued',pointsUnit:'points',drops:'drops',lastDrop:'Last confirmed drop',dateError:'Choose a date from the last confirmed drop through 31 August 2027.',historyMissing:'No confirmed history is available for this forecast.',through:'Forecast through',historyRows:'confirmed',forecastRows:'forecast'});
   function language(){return document.documentElement.lang==='ru'?'ru':'en';}
   function tr(key){return words[language()][key];}
   function num(v,d){return v.toLocaleString(language()==='ru'?'ru-RU':'en-GB',{maximumFractionDigits:d==null?2:d});}
@@ -493,6 +538,35 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
   function fine(v){return num(v,v>0&&v<.001?10:v>0&&v<1?6:4);}
   var fields={points:$('d-points'),price:$('d-price'),total:$('d-total'),cost:$('d-cost')};
   var priceStatus='',priceAt='',exportError=false,last=null;
+  var WEEK=7*864e5,END='2027-08-31',history=normalize([{"date":"2026-08-21","pool":65000},{"date":"2026-08-28","pool":70000},{"date":"2026-09-04","pool":75000},{"date":"2026-09-11","pool":80000},{"date":"2026-09-18","pool":85000},{"date":"2026-09-25","pool":90000},{"date":"2026-10-02","pool":95000},{"date":"2026-10-09","pool":100000},{"date":"2026-10-16","pool":105000},{"date":"2026-10-23","pool":110000},{"date":"2026-10-30","pool":115000},{"date":"2026-11-06","pool":120000},{"date":"2026-11-13","pool":125000},{"date":"2026-11-20","pool":130000},{"date":"2026-11-27","pool":135000},{"date":"2026-12-04","pool":140000}]),projection=null,manualTotal=fields.total.value;
+  function iso(ts){return new Date(ts).toISOString().slice(0,10);}
+  function dateStamp(value){if(!/^\d{4}-\d\d-\d\d$/.test(value))return NaN;var n=Date.parse(value+'T00:00:00Z');return Number.isFinite(n)&&iso(n)===value?n:NaN;}
+  function dateText(value){return new Date(value+'T00:00:00Z').toLocaleDateString(language()==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
+  function normalize(list){var out=new Map();(Array.isArray(list)?list:[]).forEach(function(w){if(w&&Number.isFinite(dateStamp(w.date))&&typeof w.pool==='number'&&Number.isFinite(w.pool)&&w.pool>0&&w.date<=iso(Date.now()))out.set(w.date,{date:w.date,pool:w.pool});});return Array.from(out.values()).sort(function(a,b){return a.date.localeCompare(b.date);});}
+  function project(){
+    if(!history.length)return null;var target=dateStamp($('d-until').value),lastDate=dateStamp(history[history.length-1].date);
+    if(!Number.isFinite(target)||target<lastDate||target>dateStamp(END))return null;
+    var sum=0,rows=history.map(function(w){sum+=w.pool;return {date:w.date,pool:w.pool,total:sum,kind:'fact'};});
+    var weekly=history[history.length-1].pool,at=lastDate,future=0;
+    while(at+WEEK<=target&&future<260){at+=WEEK;weekly+=5000;sum+=weekly;future++;rows.push({date:iso(at),pool:weekly,total:sum,kind:'forecast'});}
+    return {rows:rows,total:sum,future:future,until:$('d-until').value};
+  }
+  function forecastView(v){
+    var enabled=$('d-forecast').checked,p=projection;
+    $('d-forecast-controls').hidden=!enabled;$('d-forecast-explainer').hidden=!enabled;$('d-timeline').hidden=!enabled;
+    fields.total.disabled=enabled;$('d-total-range').disabled=enabled;
+    if(history.length){var sum=history.reduce(function(a,w){return a+w.pool;},0),latest=history[history.length-1];
+      $('d-until').min=latest.date;$('d-forecast-baseline').textContent=tr('confirmed')+': '+num(sum,0)+' '+tr('pointsUnit')+' · '+history.length+' '+tr('drops');
+      $('d-forecast-snapshot').textContent=tr('lastDrop')+': '+dateText(latest.date)+' · '+num(latest.pool,0)+' '+tr('pointsUnit');
+    }
+    $('d-forecast-error').hidden=!enabled||!!p;$('d-forecast-error').textContent=history.length?tr('dateError'):tr('historyMissing');
+    $('d-until').setAttribute('aria-invalid',String(enabled&&!p));
+    if(!enabled||!p){$('d-weekly-rows').textContent='';$('d-timeline-count').textContent='';return;}
+    $('d-timeline-count').textContent=history.length+' '+tr('historyRows')+' + '+p.future+' '+tr('forecastRows');
+    $('d-weekly-rows').innerHTML=p.rows.map(function(w){var lit=POOL/w.total,valid=!!v&&v.points<=w.total;
+      return '<tr data-kind="'+w.kind+'" data-date="'+w.date+'"><td>'+dateText(w.date)+'</td><td>'+tr(w.kind)+'</td><td class="n">'+num(w.pool,0)+'</td><td class="n">'+num(w.total,0)+'</td><td class="n">'+fine(lit)+'</td><td class="n">'+(v?'$'+fine(lit*v.price):'—')+'</td><td class="n">'+(valid?money(v.points*lit*v.price):'—')+'</td></tr>';
+    }).join('');
+  }
   function translate(){
     document.querySelectorAll('[data-drop-text]').forEach(function(e){e.textContent=tr(e.dataset.dropText);});
     $('d-price-range').setAttribute('aria-label',tr('price'));
@@ -523,7 +597,10 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     p.setAttribute('aria-valuetext',money(v.price));t.setAttribute('aria-valuetext',num(v.total,3));
   }
   function render(){
-    translate();last=read();
+    translate();projection=$('d-forecast').checked?project():null;
+    if(projection)fields.total.value=String(projection.total);
+    last=read();if($('d-forecast').checked&&!projection)last=null;
+    forecastView(last);
     $('d-invalid').hidden=!!last;$('d-invalid').textContent=last?'':tr('invalid');
     $('d-download').disabled=!last;
     if(!last){['d-value','d-tokens','d-per-point','d-lit-per-point','d-net'].forEach(function(id){$(id).textContent='—';});$('d-scenarios').textContent='';$('d-net-row').hidden=true;return;}
@@ -538,14 +615,24 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
       return '<tr'+(selected?' class="dc-selected"':'')+'><td>'+num(total,3)+(selected?' · '+tr('selected'):'')+'</td><td class="n">$'+fine(lit*v.price)+'</td><td class="n">'+fine(v.points*lit)+'</td><td class="n">'+money(value)+'</td></tr>';
     }).join('');
   }
-  function save(){if(!last)return;try{var s={};Object.keys(fields).forEach(function(k){s[k]=fields[k].value;});localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  function save(){if(!last)return;try{var s={};Object.keys(fields).forEach(function(k){s[k]=fields[k].value;});s.forecast=$('d-forecast').checked;s.until=$('d-until').value;s.manualTotal=manualTotal;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){
     Object.keys(fields).forEach(function(k){if(typeof saved[k]==='string'&&saved[k].length<40)fields[k].value=saved[k];});
-    if(!read()){fields.points.value='1000';fields.price.value='2';fields.total.value='2000000';fields.cost.value='';}
+    if(typeof saved.forecast==='boolean')$('d-forecast').checked=saved.forecast;
+    if(typeof saved.until==='string'&&Number.isFinite(dateStamp(saved.until))&&saved.until>=history[history.length-1].date&&saved.until<=END)$('d-until').value=saved.until;
+    if(typeof saved.manualTotal==='string'&&Number.isFinite(Number(saved.manualTotal))&&Number(saved.manualTotal)>=1&&Number(saved.manualTotal)<=1e12)manualTotal=saved.manualTotal;else manualTotal=fields.total.value;
+    if(!read()){fields.points.value='1000';fields.price.value='2';fields.total.value='2000000';fields.cost.value='';manualTotal='2000000';}
   }}catch(e){}
-  Object.keys(fields).forEach(function(k){fields[k].addEventListener('input',function(){if(k==='price')priceStatus='';render();save();});});
+  Object.keys(fields).forEach(function(k){fields[k].addEventListener('input',function(){if(k==='price')priceStatus='';if(k==='total'&&!$('d-forecast').checked)manualTotal=this.value;render();save();});});
   $('d-price-range').addEventListener('input',function(){fields.price.value=this.value;priceStatus='';render();save();});
-  $('d-total-range').addEventListener('input',function(){fields.total.value=this.value;render();save();});
+  $('d-total-range').addEventListener('input',function(){fields.total.value=this.value;manualTotal=this.value;render();save();});
+  $('d-forecast').addEventListener('change',function(){if(this.checked)manualTotal=fields.total.value;else fields.total.value=manualTotal;render();save();});
+  $('d-until').addEventListener('input',function(){render();save();});
+  $('d-timeline').addEventListener('toggle',function(){
+    if(!this.open)return;var scroller=this.querySelector('.dc-timeline-scroll'),row=$('d-weekly-rows').querySelector('[data-kind="forecast"]')||$('d-weekly-rows').lastElementChild;
+    if(row){var head=scroller.querySelector('thead');scroller.scrollTop+=row.getBoundingClientRect().top-scroller.getBoundingClientRect().top-head.getBoundingClientRect().height-2;}
+  });
+  document.addEventListener('perphedge:points-data',function(e){var updated=normalize(e.detail&&e.detail.weekly_pools);if(updated.length){history=updated;render();}});
   new MutationObserver(function(){render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   $('d-current').onclick=async function(){
     var b=this;b.disabled=true;priceStatus='loading';translate();
@@ -566,16 +653,17 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     if(!last)return;var v=Object.assign({},last);exportError=false;translate();
     try{
       var canvas=document.createElement('canvas');canvas.width=1200;canvas.height=760;var ctx=canvas.getContext('2d');
-      ctx.fillStyle='#0e1412';ctx.fillRect(0,0,1200,760);ctx.fillStyle='#151d1a';ctx.fillRect(36,36,1128,688);
-      ctx.fillStyle='#3fbf8c';ctx.fillRect(36,36,1128,5);ctx.font='600 28px sans-serif';ctx.fillText('PerpHedge',76,100);
+      var gradient=ctx.createLinearGradient(0,0,1200,760);gradient.addColorStop(0,'#1b3558');gradient.addColorStop(1,'#0c1729');ctx.fillStyle=gradient;ctx.fillRect(0,0,1200,760);ctx.fillStyle='rgba(12,23,41,.65)';ctx.fillRect(36,36,1128,688);
+      ctx.fillStyle='#77b1ff';ctx.fillRect(36,36,1128,5);ctx.font='600 28px sans-serif';ctx.fillText('PerpHedge',76,100);
       ctx.fillStyle='#e4ece8';ctx.font='600 38px sans-serif';ctx.fillText(tr('title'),76,166);
       ctx.fillStyle='#8a9a93';ctx.font='24px sans-serif';ctx.fillText(tr('points')+': '+num(v.points,3),76,216);
-      ctx.fillStyle='#3fbf8c';ctx.font='600 66px monospace';ctx.fillText(money(v.value),76,310);
+      ctx.fillStyle='#77b1ff';ctx.font='600 66px monospace';ctx.fillText(money(v.value),76,310);
       ctx.fillStyle='#e4ece8';ctx.font='30px sans-serif';ctx.fillText(tr('tokens')+': '+fine(v.tokens)+' LIT',76,365);
       ctx.font='23px sans-serif';ctx.fillText(tr('perPoint')+': $'+fine(v.perPoint),76,414);
       ctx.fillStyle='#8a9a93';ctx.font='21px sans-serif';ctx.fillText(tr('total')+': '+num(v.total,3),76,462);
       ctx.fillText(tr('price')+': '+num(v.price,6)+'  ·  11 000 000 LIT',76,500);
-      if(v.costSet){ctx.fillStyle=v.net<0?'#ff6b57':'#3fcf7f';ctx.font='600 26px sans-serif';ctx.fillText(tr('net')+': '+money(v.net),76,553);}
+      if(v.costSet){ctx.fillStyle=v.net<0?'#ff6b57':'#77b1ff';ctx.font='600 26px sans-serif';ctx.fillText(tr('net')+': '+money(v.net),76,553);}
+      if(projection){ctx.fillStyle='#9baec8';ctx.font='20px sans-serif';ctx.fillText(tr('through')+' '+dateText(projection.until),76,586);}
       ctx.fillStyle='#e4ece8';ctx.font='24px sans-serif';ctx.fillText(tr('liveNote'),76,615);
       ctx.fillStyle='#8a9a93';ctx.font='20px sans-serif';ctx.fillText(language()==='ru'?'Сценарная оценка · perphedge.com/points/':'Scenario estimate · perphedge.com/points/',76,667);
       var blob=await new Promise(function(resolve){canvas.toBlob(resolve,'image/png');});if(!blob)throw Error('PNG unavailable');
