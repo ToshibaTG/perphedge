@@ -199,6 +199,59 @@ tr.next td{color:var(--muted);font-style:italic}
 .dc-timeline td:nth-child(2){font-size:12px}
 .dc-forecast-error{color:var(--bad)}
 @media(max-width:720px){.dc-forecast{padding:12px}.dc-forecast-controls{grid-template-columns:minmax(0,1fr);gap:14px}.dc-timeline summary{flex-wrap:wrap;gap:8px}.dc-timeline summary>span:first-child{min-width:180px}#d-timeline-count{padding-left:22px;flex-basis:100%;text-align:left}}
+/* Compact laptop layout; details remain available without reducing input targets. */
+.dropcalc.card{padding:14px 16px}
+.dc-heading{gap:10px;margin-bottom:12px;align-items:center}
+.dc-heading h2{font-size:21px;margin-bottom:3px}
+.dc-heading p{font-size:14px}
+.dc-pool{padding:4px 8px;font-size:12px}
+.dc-forecast{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr);align-items:center;gap:18px;padding:10px 12px;margin-bottom:14px}
+.dc-check{font-size:15px;gap:8px}
+.dc-forecast-note{margin-top:5px;margin-left:26px;font-size:12px}
+.dc-forecast-controls{margin-top:0;gap:14px;grid-template-columns:minmax(150px,.8fr) minmax(0,1.4fr);align-items:center}
+.dc-date-field label{font-size:13px;margin-bottom:4px}
+.dc-date-field input{padding:7px 9px;font-size:15px;min-height:36px}
+.dc-forecast-rule{font-size:13px;gap:4px}
+.dc-forecast-rule strong{font-size:13px}
+.dc-layout{gap:18px;align-items:start}
+.dc-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;align-content:start}
+.dc-field{min-width:0;display:flex;flex-direction:column;gap:5px}
+.dc-field label{font-size:14px;margin:0;line-height:1.4}
+.dc-field .dc-label{margin:0;gap:4px;min-height:20px}
+.dc-fields input[type=number]{padding:7px 10px;font-size:16px;min-height:36px}
+.dc-fields input[type=range]{margin:1px 0 0;min-height:22px}
+.dc-price-btn{font-size:12px}
+.dc-result{padding:14px 16px}
+.dc-overline{font-size:14px}
+.dc-value{font-size:36px;margin:5px 0 12px}
+.dc-metrics{gap:6px}
+.dc-metrics output{font-size:16px}
+.dc-net{padding-top:10px;margin-top:10px}
+.dc-net output{font-size:21px}
+.dc-live{font-size:13px;margin:12px 0 2px;padding-left:9px}
+.dc-result .btn{margin-top:10px;padding:6px 10px;min-height:32px;font-size:13px}
+.dc-fold,.dc-timeline{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.dc-fold summary,.dc-timeline summary{display:flex;align-items:baseline;gap:9px;cursor:pointer;font-size:14px;font-weight:500;color:var(--accent);min-height:24px}
+.dc-fold summary::before{content:'+';font:500 18px var(--mono)}
+.dc-fold[open] summary::before{content:'−'}
+.dc-fold>.tw{margin-top:8px}
+.dc-help p{margin:8px 0 0;max-width:85ch}
+.dc-timeline-scroll{max-height:300px;margin-top:8px}
+.dropcalc .wm{font-size:10px;bottom:3px}
+@media(min-width:721px) and (max-width:1000px){.dc-fields{grid-template-columns:minmax(0,1fr);gap:9px}.dc-field{gap:4px}.dc-forecast{grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:12px}.dc-forecast-controls{grid-template-columns:155px minmax(0,1fr);gap:10px}.dc-value{font-size:32px}}
+@media(max-width:720px){
+ .dropcalc.card{padding:12px}
+ .dc-heading h2{font-size:20px}.dc-heading p{font-size:14px}
+ .dc-forecast{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px;margin-bottom:12px}
+ .dc-forecast-controls{grid-template-columns:minmax(0,1fr);gap:9px}
+ .dc-forecast-rule{font-size:12px}.dc-forecast-rule strong{font-size:13px}
+ .dc-layout{gap:12px}.dc-fields{grid-template-columns:minmax(0,1fr);gap:10px}
+ .dc-fields input[type=number]{font-size:16px;min-height:40px}
+ .dc-fields input[type=range]{min-height:26px}
+ .dc-result{padding:14px}.dc-value{font-size:34px}.dc-live{font-size:14px}
+ .dc-fold summary,.dc-timeline summary{min-height:32px;font-size:14px}
+ .dc-timeline-scroll{max-height:290px}
+}
 
 </style>
 </head>
@@ -238,28 +291,33 @@ tr.next td{color:var(--muted);font-style:italic}
   <section class="card dropcalc" id="drop" aria-labelledby="drop-title">
     <div class="dc-heading"><div><h2 id="drop-title" data-drop-text="title">Drop calculator</h2><p data-drop-text="intro">Estimate your weekly points in LIT and dollars.</p></div><span class="dc-pool" data-drop-text="pool">Reward pool · 11,000,000 LIT</span></div>
     <div class="dc-forecast">
+      <div class="dc-forecast-toggle">
       <label class="dc-check" for="d-forecast"><input id="d-forecast" type="checkbox" checked aria-controls="d-forecast-controls d-timeline"><span data-drop-text="forecastMode">Calculate total points by week</span></label>
       <p class="dc-hint dc-forecast-note" data-drop-text="liveNote">Live points are not included in this calculation.</p>
+      </div>
       <div id="d-forecast-controls" class="dc-forecast-controls">
         <div class="dc-date-field"><label for="d-until" data-drop-text="until">Forecast through</label><input id="d-until" type="date" min="2026-12-04" max="2027-08-31" value="2027-08-31"><p id="d-forecast-error" class="dc-invalid" role="status" hidden></p></div>
-        <div class="dc-forecast-rule"><span data-drop-text="weeklyStep">Each weekly drop grows by 5,000 points</span><strong id="d-forecast-baseline">—</strong><span id="d-forecast-snapshot" class="dc-hint"></span></div>
+        <div class="dc-forecast-rule"><span data-drop-text="weeklyStep">Each weekly drop grows by 5,000 points</span><strong id="d-forecast-baseline">—</strong></div>
       </div>
-      <p class="dc-hint" id="d-forecast-explainer" data-drop-text="forecastHint">Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.</p>
     </div>
     <div class="dc-layout">
       <div class="dc-fields">
+        <div class="dc-field">
         <label for="d-points" data-drop-text="points">Your weekly points</label>
         <input id="d-points" type="number" min="0" max="1000000000000" step="any" value="1000" inputmode="decimal" aria-describedby="d-live-note">
+        </div><div class="dc-field">
         <div class="dc-label"><label for="d-price" data-drop-text="price">LIT price, $</label><button type="button" class="dc-price-btn" id="d-current" data-drop-text="current">Use current LIT price</button></div>
         <input id="d-price" type="number" min="0" max="1000000" step="any" value="2" inputmode="decimal">
         <input id="d-price-range" type="range" min="0" max="10" step="0.01" value="2" aria-label="LIT price, $">
         <span class="dc-status" id="d-price-status" role="status"></span>
+        </div><div class="dc-field">
         <label for="d-total" data-drop-text="total">All participants' weekly points</label>
         <input id="d-total" type="number" min="1" max="1000000000000" step="any" value="2000000" inputmode="decimal">
         <input id="d-total-range" type="range" min="100000" max="20000000" step="10000" value="2000000" aria-label="All participants' weekly points">
+        </div><div class="dc-field">
         <label for="d-cost" data-drop-text="cost">Your costs, $ · optional</label>
         <input id="d-cost" type="number" min="0" max="1000000000000" step="any" placeholder="0" inputmode="decimal">
-        <p class="dc-hint" data-drop-text="costHint">Enter spread costs, fees and funding to see the result after costs.</p>
+        </div>
       </div>
       <div class="dc-result">
         <span class="dc-overline" data-drop-text="estimate">Estimated value</span>
@@ -268,14 +326,14 @@ tr.next td{color:var(--muted);font-style:italic}
         <div class="dc-net" id="d-net-row" hidden><span data-drop-text="net">After your costs</span><output id="d-net">—</output></div>
         <p id="d-invalid" class="dc-invalid" role="status" hidden></p>
         <p id="d-live-note" class="dc-live" data-drop-text="liveNote">Live points are not included in this calculation.</p>
-        <p class="dc-hint" data-drop-text="assumption">Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.</p>
         <button type="button" class="btn" id="d-download" data-drop-text="download">Download card</button>
         <span id="d-export-status" class="dc-status" role="status"></span>
       </div>
     </div>
-    <div class="dc-scenarios"><h3 data-drop-text="scenarios">Compare total-points scenarios</h3><div class="tw"><table><thead><tr><th data-drop-text="scenarioTotal">Total weekly points</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="tokens">Your LIT</th><th class="n" data-drop-text="estimate">Estimated value</th></tr></thead><tbody id="d-scenarios"></tbody></table></div></div>
+    <details class="dc-fold dc-scenarios" id="d-scenario-fold"><summary><span data-drop-text="scenarios">Compare total-points scenarios</span></summary><div class="tw"><table><thead><tr><th data-drop-text="scenarioTotal">Total weekly points</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="tokens">Your LIT</th><th class="n" data-drop-text="estimate">Estimated value</th></tr></thead><tbody id="d-scenarios"></tbody></table></div></details>
     <details id="d-timeline" class="dc-timeline"><summary><span data-drop-text="timeline">Weekly history and forecast</span><span id="d-timeline-count"></span></summary><p class="dc-hint" data-drop-text="timelineHint">Friday drops through the selected date. Confirmed history is separate from the forecast.</p><div class="dc-timeline-scroll"><table><thead><tr><th data-drop-text="date">Date</th><th data-drop-text="status">Status</th><th class="n" data-drop-text="weeklyDrop">Weekly drop</th><th class="n" data-drop-text="runningTotal">Total points issued</th><th class="n" data-drop-text="litPerPoint">LIT per point</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="estimate">Estimated drop value</th></tr></thead><tbody id="d-weekly-rows"></tbody></table></div></details>
-    <span class="wm">PerpHedge · v2.9.10</span>
+    <details class="dc-fold dc-help" id="d-help"><summary><span data-drop-text="how">How the estimate works</span></summary><p class="dc-hint" data-drop-text="assumption">Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.</p><p class="dc-hint" id="d-forecast-explainer" data-drop-text="forecastHint">Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.</p><p class="dc-hint" id="d-forecast-snapshot"></p><p class="dc-hint" data-drop-text="costHint">Enter spread costs, fees and funding to see the result after costs.</p></details>
+    <span class="wm">PerpHedge · v2.9.11</span>
   </section>
 
   <section class="follow">
@@ -531,6 +589,8 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
   };
   Object.assign(words.ru,{forecastMode:'Рассчитать общее количество по неделям',until:'Рассчитать по дату включительно',weeklyStep:'Каждая следующая раздача на 5 000 поинтов больше',forecastHint:'Будущие раздачи — прогноз. Пул 11 млн LIT и ваши поинты остаются фиксированными; общее количество поинтов растёт.',timeline:'По неделям: история и прогноз',timelineHint:'Пятничные раздачи не позднее выбранной даты. Подтверждённая история отделена от прогноза.',date:'Дата',status:'Статус',weeklyDrop:'Раздача поинтов',runningTotal:'Всего выпущено',fact:'Факт',forecast:'Прогноз',confirmed:'Уже выдано',pointsUnit:'поинтов',drops:'раздач',lastDrop:'Последняя подтверждённая раздача',dateError:'Выберите дату от последней подтверждённой раздачи до 31 августа 2027 года.',historyMissing:'Нет подтверждённой истории для прогноза.',through:'Прогноз по',historyRows:'факт',forecastRows:'прогноз'});
   Object.assign(words.en,{forecastMode:'Calculate total points by week',until:'Include drops through',weeklyStep:'Each weekly drop grows by 5,000 points',forecastHint:'Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.',timeline:'Weekly history and forecast',timelineHint:'Friday drops through the selected date. Confirmed history is separate from the forecast.',date:'Date',status:'Status',weeklyDrop:'Weekly drop',runningTotal:'Total points issued',fact:'Confirmed',forecast:'Forecast',confirmed:'Already issued',pointsUnit:'points',drops:'drops',lastDrop:'Last confirmed drop',dateError:'Choose a date from the last confirmed drop through 31 August 2027.',historyMissing:'No confirmed history is available for this forecast.',through:'Forecast through',historyRows:'confirmed',forecastRows:'forecast'});
+  Object.assign(words.ru,{forecastMode:'Прогноз по неделям',current:'Текущая цена',scenarios:'Другие сценарии',how:'Как считается'});
+  Object.assign(words.en,{forecastMode:'Weekly forecast',current:'Current price',scenarios:'Other scenarios',how:'How it is calculated'});
   function language(){return document.documentElement.lang==='ru'?'ru':'en';}
   function tr(key){return words[language()][key];}
   function num(v,d){return v.toLocaleString(language()==='ru'?'ru-RU':'en-GB',{maximumFractionDigits:d==null?2:d});}
