@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-30",
- "next_drop_utc": "2026-12-04T12:30:00Z",
+ "updated": "2026-12-05",
+ "next_drop_utc": "2026-12-11T12:30:00Z",
  "this_week": {
-  "week_start": "2026-11-27",
+  "week_start": "2026-12-04",
   "hedge_directions": [
    {
     "category": "Crypto",
@@ -10,21 +10,21 @@
    },
    {
     "category": "Commodities, ETFs",
-    "boost_pair": "Short RH / Long Core"
+    "boost_pair": "Long RH / Short Core"
    },
    {
     "category": "Pre-IPO, Equities",
-    "boost_pair": "Short RH / Long Core"
+    "boost_pair": "Long RH / Short Core"
    }
   ],
   "earnings_boosted": [],
   "changes": [
-   "W16 (Nov 27–Dec 3): all categories receive the 2.5x hedge boost for Short RH / Long Core.",
-   "Crypto changed direction vs W15. Commodities, ETFs, equities and pre-IPO keep Short RH / Long Core.",
-   "135,000 points distributed on Nov 27 (+5,000 vs Nov 20).",
-   "No confirmed list of earnings-boosted tickers for W16 has been added yet."
+   "W17 (Dec 4–10): crypto keeps Short RH / Long Core; commodities, ETFs, stocks and pre-IPO switch to Long RH / Short Core.",
+   "140,000 points were distributed on Dec 4 (+5,000 vs Nov 27). Earnings and new-market boosts continue.",
+   "Hedge boost: 2.5x for weekly points only. Directions verified against the official Lighter rules on Dec 5.",
+   "The W17 earnings-boosted ticker list has not been confirmed yet."
   ],
-  "source_url": "https://t.me/lighter_announcements/495"
+  "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
  },
  "hedge_weeks": [
   {
@@ -123,6 +123,26 @@
     {
      "category": "Pre-IPO, Equities",
      "boost_pair": "Short RH / Long Core"
+    }
+   ],
+   "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
+  },
+  {
+   "week": "W17",
+   "week_start": "2026-12-04",
+   "week_end": "2026-12-10",
+   "hedge_directions": [
+    {
+     "category": "Crypto",
+     "boost_pair": "Short RH / Long Core"
+    },
+    {
+     "category": "Commodities, ETFs",
+     "boost_pair": "Long RH / Short Core"
+    },
+    {
+     "category": "Pre-IPO, Equities",
+     "boost_pair": "Long RH / Short Core"
     }
    ],
    "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
@@ -233,6 +253,12 @@
    "pool": 135000,
    "note": "Hedge boosts continue; W16: Short RH / Long Core across all categories (official rules).",
    "src": "https://t.me/lighter_announcements/495"
+  },
+  {
+   "date": "2026-12-04",
+   "pool": 140000,
+   "note": "Hedging, earnings and new-market boosts continue. W17 hedge directions updated in the official rules.",
+   "src": "https://t.me/lighter_announcements/502"
   }
  ],
  "our_results": [
@@ -271,7 +297,7 @@
   },
   {
    "week": "Nov 13–19",
-   "account": "—",
+   "account": "Standard",
    "live": 9.231,
    "weekly": 155.99,
    "total": 165.22,
@@ -280,7 +306,7 @@
   },
   {
    "week": "Nov 20–26",
-   "account": "—",
+   "account": "Standard",
    "live": 7.93,
    "weekly": 133.16,
    "total": 141.08,
