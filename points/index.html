@@ -510,6 +510,15 @@ function tick(){
   document.getElementById('cdw').textContent='~'+when+' '+t('yourtime')+' ('+utc+' UTC) · '+t('usual');
 }
 
+
+function hourlyDirections(){
+ var on=Date.now()>=Date.parse('2026-12-11T00:00:00Z'),en=LANG==='en',body=document.getElementById('dirs');
+ if(!on||!body||body.dataset.hourly)return;
+ body.dataset.hourly='1';var archive=body.innerHTML;
+ body.innerHTML='<tr><td colspan="2"><b>'+(en?'Hourly direction from Dec 11, 00:00 UTC':'Почасовое направление с 11.12, 00:00 UTC (03:00 МСК)')+'</b><p>'+(en?'Long the venue with lower funding, short the venue with higher funding. Each coin is assessed separately at hour end.':'Лонг на площадке с меньшим funding, шорт на площадке с большим. Для каждой монеты направление определяется отдельно на конец часа.')+'</p><a href="../?tab=scanner#hourly-funding">'+(en?'Open live funding and 24h history':'Открыть текущий funding и историю 24 часов')+'</a><details style="margin-top:12px"><summary>'+(en?'Archive: last weekly directions (not current)':'Архив: последние недельные направления (не текущие)')+'</summary><table><tbody>'+archive+'</tbody></table></details></td></tr>';
+}
+queueMicrotask(hourlyDirections);setInterval(hourlyDirections,30000);
+
 function render(){
   if(!DATA) return;
   var D=DATA, tw=D.this_week||{};
@@ -517,6 +526,7 @@ function render(){
   // эта неделя
   var col=function(s){ return esc(s).replace(/Long RH/g,'<span class="lg">Long RH</span>').replace(/Short RH/g,'<span class="sh">Short RH</span>').replace(/Long Core/g,'<span class="lg">Long Core</span>').replace(/Short Core/g,'<span class="sh">Short Core</span>'); };
   document.getElementById('dirs').innerHTML=(tw.hedge_directions||[]).map(function(x){ return '<tr><td>'+esc(x.category)+'</td><td class="pair"><b>'+col(x.boost_pair)+'</b> <span class="boost">2.5×</span></td></tr>'; }).join('')||'<tr><td colspan="2" class="dim">'+t('nodata')+'</td></tr>';
+  delete document.getElementById('dirs').dataset.hourly; hourlyDirections();
   document.getElementById('boosted').innerHTML=(tw.earnings_boosted||[]).map(function(s){ var e=earnInfo(s);
     return e?'<span class="chip '+e.cls+'" tabindex="0" data-tip="'+esc(e.tip)+'">'+esc(s)+'<span class="dd">'+esc(e.label)+'</span></span>':'<span class="chip">'+esc(s)+'</span>'; }).join('')||'<span class="dim">—</span>';
   document.getElementById('changes').innerHTML=(tw.changes||[]).map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')||'<li class="dim">—</li>';
