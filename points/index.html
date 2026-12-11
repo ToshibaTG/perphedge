@@ -253,6 +253,7 @@ tr.next td{color:var(--muted);font-style:italic}
  .dc-timeline-scroll{max-height:290px}
 }
 
+.w17-result{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}.w17-result p{font-size:12px;line-height:1.55}.w17-costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px}.cost-basis{display:block;font-size:10px;color:var(--muted)}@media(max-width:600px){.w17-costs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -329,7 +330,7 @@ tr.next td{color:var(--muted);font-style:italic}
     <details class="dc-fold dc-scenarios" id="d-scenario-fold"><summary><span data-drop-text="scenarios">Compare total-points scenarios</span></summary><div class="tw"><table><thead><tr><th data-drop-text="scenarioTotal">Total weekly points</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="tokens">Your LIT</th><th class="n" data-drop-text="estimate">Estimated value</th></tr></thead><tbody id="d-scenarios"></tbody></table></div></details>
     <details id="d-timeline" class="dc-timeline"><summary><span data-drop-text="timeline">Weekly history and forecast</span><span id="d-timeline-count"></span></summary><p class="dc-hint" data-drop-text="timelineHint">Friday drops through the selected date. Confirmed history is separate from the forecast.</p><div class="dc-timeline-scroll"><table><thead><tr><th data-drop-text="date">Date</th><th data-drop-text="status">Status</th><th class="n" data-drop-text="weeklyDrop">Weekly drop</th><th class="n" data-drop-text="runningTotal">Total points issued</th><th class="n" data-drop-text="litPerPoint">LIT per point</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="estimate">Estimated drop value</th></tr></thead><tbody id="d-weekly-rows"></tbody></table></div></details>
     <details class="dc-fold dc-help" id="d-help"><summary><span data-drop-text="how">How the estimate works</span></summary><p class="dc-hint" data-drop-text="assumption">Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.</p><p class="dc-hint" id="d-forecast-explainer" data-drop-text="forecastHint">Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.</p><p class="dc-hint" id="d-forecast-snapshot"></p><p class="dc-hint" data-drop-text="costHint">Enter spread costs, fees and funding to see the result after costs.</p></details>
-    <span class="wm">PerpHedge · v2.9.11</span>
+    <span class="wm">PerpHedge · v2.9.14</span>
   </section>
 
   <section class="follow">
@@ -355,6 +356,7 @@ tr.next td{color:var(--muted);font-style:italic}
 
   <section class="card">
     <h2 data-t="cpp">Cost per point</h2>
+    <div id="w17-result" class="w17-result"></div>
     <div class="tw"><table>
       <thead><tr><th data-t="week">Week</th><th data-t="acc">Account type</th><th class="n" data-t="lw">Live → Weekly</th><th class="n" data-t="mult">Multiplier</th><th class="n" data-t="ppp">$ / point</th></tr></thead>
       <tbody id="ours"></tbody>
@@ -513,9 +515,16 @@ function tick(){
 }
 
 
+// Published W17 figures are a dated user snapshot, not live API counters.
+function renderW17(){
+ var x=DATA&&DATA.our_results&&DATA.our_results.find(function(x){return x.week_id==='W17';}),el=document.getElementById('w17-result');if(!x||!el)return;
+ var ru=LANG==='ru',money=function(n){return '$'+Number(n).toLocaleString(ru?'ru-RU':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});};
+ el.innerHTML='<h3>'+(ru?'W17 · 04.12 - 11.12 · снимок 11 декабря':'W17 · Dec 4 - Dec 11 · December 11 snapshot')+'</h3><p>'+(ru?'Live: ':'Live: ')+x.live+' · '+(ru?'Недельный drop: ':'Weekly drop: ')+x.weekly+' · '+(ru?'Итого в интерфейсе: ':'Displayed total: ')+x.total.toFixed(2)+' · drop/live '+x.multiplier.toFixed(1)+'x</p><div class="w17-costs"><div><b>'+(ru?'Полный учет':'Full accounting')+'</b><br>'+money(x.full_cost)+' · <b>'+money(x.usd_per_point)+'</b> / '+(ru?'поинт':'point')+'</div><div><b>'+(ru?'Аналитическая метрика, без инцидента ANT':'Analytical metric, excluding the ANT incident')+'</b><br>'+money(x.analytical_cost)+' · <b>'+money(x.analytical_usd_per_point)+'</b> / '+(ru?'поинт':'point')+'</div></div><p class="dim">'+(ru?'Цена считается по показанным 114.00 поинтам (live + drop). Аналитическая метрика не является полной фактической себестоимостью. +0.406 live относится к W18 и в W17 не включено.':'Prices use the displayed 114.00 points (live + drop). The analytical metric is not the full actual cost. The +0.406 live belongs to W18 and is excluded from W17.')+'</p><p class="dim">'+(ru?'Снимок аккаунта 11.12: всего ':'Account snapshot on Dec 11: total ')+DATA.account_snapshot.total_points+' · rank '+DATA.account_snapshot.rank+'. '+(ru?'Источник: скриншот владельца; это не текущие счетчики.':'Source: owner screenshot; these are not live counters.')+'</p>';
+}
+
 function render(){
   if(!DATA) return;
-  var D=DATA, tw=D.this_week||{};
+  var D=DATA, tw=D.this_week||{}; renderW17();
   document.getElementById('upd').textContent=D.updated?fd(D.updated):'—';
   if(safeUrl(D.docs_url)) document.getElementById('docs').href=D.docs_url;
   // пул: график + таблица
@@ -539,7 +548,7 @@ function render(){
   var f2=function(v,p){ return v==null?'<span class="dim">'+t('pending')+'</span>':(p||'')+(+v).toLocaleString(LOCALE(),{maximumFractionDigits:2}); };
   document.getElementById('ours').innerHTML=(D.our_results||[]).map(function(x){
     var lw=x.live==null&&x.weekly==null?'<span class="dim">'+t('pending')+'</span>':f2(x.live)+' → '+f2(x.weekly);
-    return '<tr><td style="white-space:nowrap">'+esc(x.week)+'</td><td>'+esc(x.account)+'</td><td class="n">'+lw+'</td><td class="n">'+(x.multiplier==null?'—':'×'+(+x.multiplier).toLocaleString(LOCALE(),{minimumFractionDigits:2,maximumFractionDigits:2}))+'</td><td class="n">'+(x.usd_per_point==null?'—':'$'+(+x.usd_per_point).toFixed(2))+'</td></tr>';
+    return '<tr><td style="white-space:nowrap">'+esc(x.week)+'</td><td>'+esc(x.account)+'</td><td class="n">'+lw+'</td><td class="n">'+(x.multiplier==null?'—':'×'+(+x.multiplier).toLocaleString(LOCALE(),{minimumFractionDigits:2,maximumFractionDigits:2}))+'</td><td class="n">'+(x.usd_per_point==null?'—':'$'+(+x.usd_per_point).toFixed(2)+(x.week_id==='W17'?'<small class="cost-basis">'+(LANG==='ru'?'полный учет':'full accounting')+'</small>':''))+'</td></tr>';
   }).join('')||'<tr><td colspan="5" class="dim">'+t('nodata')+'</td></tr>';
   var c=D.community_cpp, sh=safeUrl(D.share_post_url);
   document.getElementById('comm').innerHTML=(c?'<span>'+t('comm')+':</span> <span class="big">$'+(+c.median).toFixed(2)+'</span><span class="dim">'+t('range')+' $'+(+c.min).toFixed(2)+'–'+(+c.max).toFixed(2)+', n = '+esc(c.n)+(c.source?' · '+esc(c.source):'')+'</span>':'')+
@@ -594,7 +603,7 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
   function fine(v){return num(v,v>0&&v<.001?10:v>0&&v<1?6:4);}
   var fields={points:$('d-points'),price:$('d-price'),total:$('d-total'),cost:$('d-cost')};
   var priceStatus='',priceAt='',exportError=false,last=null;
-  var WEEK=7*864e5,END='2027-08-31',history=normalize([{"date":"2026-08-21","pool":65000},{"date":"2026-08-28","pool":70000},{"date":"2026-09-04","pool":75000},{"date":"2026-09-11","pool":80000},{"date":"2026-09-18","pool":85000},{"date":"2026-09-25","pool":90000},{"date":"2026-10-02","pool":95000},{"date":"2026-10-09","pool":100000},{"date":"2026-10-16","pool":105000},{"date":"2026-10-23","pool":110000},{"date":"2026-10-30","pool":115000},{"date":"2026-11-06","pool":120000},{"date":"2026-11-13","pool":125000},{"date":"2026-11-20","pool":130000},{"date":"2026-11-27","pool":135000},{"date":"2026-12-04","pool":140000}]),projection=null,manualTotal=fields.total.value;
+  var WEEK=7*864e5,END='2027-08-31',history=normalize([{"date":"2026-08-21","pool":65000},{"date":"2026-08-28","pool":70000},{"date":"2026-09-04","pool":75000},{"date":"2026-09-11","pool":80000},{"date":"2026-09-18","pool":85000},{"date":"2026-09-25","pool":90000},{"date":"2026-10-02","pool":95000},{"date":"2026-10-09","pool":100000},{"date":"2026-10-16","pool":105000},{"date":"2026-10-23","pool":110000},{"date":"2026-10-30","pool":115000},{"date":"2026-11-06","pool":120000},{"date":"2026-11-13","pool":125000},{"date":"2026-11-20","pool":130000},{"date":"2026-11-27","pool":135000},{"date":"2026-12-04","pool":140000},{"date":"2026-12-11","pool":145000}]),projection=null,manualTotal=fields.total.value;
   function iso(ts){return new Date(ts).toISOString().slice(0,10);}
   function dateStamp(value){if(!/^\d{4}-\d\d-\d\d$/.test(value))return NaN;var n=Date.parse(value+'T00:00:00Z');return Number.isFinite(n)&&iso(n)===value?n:NaN;}
   function dateText(value){return new Date(value+'T00:00:00Z').toLocaleDateString(language()==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}

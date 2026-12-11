@@ -1,28 +1,14 @@
 {
- "updated": "2026-12-05",
- "next_drop_utc": "2026-12-11T12:30:00Z",
+ "updated": "2026-12-11",
+ "next_drop_utc": "2026-12-18T12:30:00Z",
  "this_week": {
-  "week_start": "2026-12-04",
-  "hedge_directions": [
-   {
-    "category": "Crypto",
-    "boost_pair": "Short RH / Long Core"
-   },
-   {
-    "category": "Commodities, ETFs",
-    "boost_pair": "Long RH / Short Core"
-   },
-   {
-    "category": "Pre-IPO, Equities",
-    "boost_pair": "Long RH / Short Core"
-   }
-  ],
+  "week_start": "2026-12-11",
+  "hedge_rule": "hourly_funding",
+  "hedge_directions": [],
   "earnings_boosted": [],
+  "earnings_boosted_status": "not_confirmed",
   "changes": [
-   "W17 (Dec 4–10): crypto keeps Short RH / Long Core; commodities, ETFs, stocks and pre-IPO switch to Long RH / Short Core.",
-   "140,000 points were distributed on Dec 4 (+5,000 vs Nov 27). Earnings and new-market boosts continue.",
-   "Hedge boost: 2.5x for weekly points only. Directions verified against the official Lighter rules on Dec 5.",
-   "The W17 earnings-boosted ticker list has not been confirmed yet."
+   "Directions are determined per coin at hour end. See Funding in the scanner."
   ],
   "source_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
  },
@@ -259,6 +245,12 @@
    "pool": 140000,
    "note": "Hedging, earnings and new-market boosts continue. W17 hedge directions updated in the official rules.",
    "src": "https://t.me/lighter_announcements/502"
+  },
+  {
+   "date": "2026-12-11",
+   "pool": 145000,
+   "note": "145,000 points confirmed by Lighter. Hourly per-coin hedge directions apply from Dec 11, 00:00 UTC.",
+   "src": "https://t.me/lighter_announcements/506"
   }
  ],
  "our_results": [
@@ -312,6 +304,32 @@
    "total": 141.08,
    "multiplier": 16.8,
    "usd_per_point": 3.82
+  },
+  {
+   "week": "Nov 27 - Dec 4",
+   "week_id": "W16",
+   "account": "Standard",
+   "live": 9.091,
+   "weekly": 138.25,
+   "total": 147.35,
+   "multiplier": 15.2,
+   "usd_per_point": null,
+   "source": "Owner screenshot, 2026-12-11"
+  },
+  {
+   "week": "Dec 4 - Dec 11",
+   "week_id": "W17",
+   "account": "Standard",
+   "live": 6.661,
+   "weekly": 107.34,
+   "total": 114,
+   "multiplier": 16.11469749286894,
+   "usd_per_point": 4.3019561372549,
+   "full_cost": 490.42299964705853,
+   "analytical_cost": 173.76494012155587,
+   "analytical_usd_per_point": 1.5242538607154024,
+   "cost_basis": "Displayed total: 114.00 = live + weekly drop, rounded by Lighter UI",
+   "source": "Owner screenshot, 2026-12-11"
   }
  ],
  "community_cpp": {
@@ -322,5 +340,13 @@
   "source": "@RiskAssetLens on X, Oct 26"
  },
  "share_post_url": "https://x.com/StrawHatLabs/status/2115147791999873282",
- "docs_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
+ "docs_url": "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points",
+ "next_drop_status": "estimated usual Friday time",
+ "account_snapshot": {
+  "date": "2026-12-11",
+  "total_points": 984.645073,
+  "rank": 344,
+  "W18_live": 0.406,
+  "source": "Owner screenshot; not live counters"
+ }
 }
