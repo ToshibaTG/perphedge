@@ -254,6 +254,24 @@ tr.next td{color:var(--muted);font-style:italic}
 }
 
 .w17-result{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}.w17-result p{font-size:12px;line-height:1.55}.w17-costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px}.cost-basis{display:block;font-size:10px;color:var(--muted)}@media(max-width:600px){.w17-costs{grid-template-columns:1fr}}
+.program{scroll-margin-top:24px}
+.program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0}
+.program-grid>div{border-left:2px solid var(--accent);padding-left:12px;min-width:0}
+.program-grid p{margin:6px 0;font-size:14px;line-height:1.55}
+.program-fold{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.program-fold summary{cursor:pointer;font-size:15px;font-weight:600}
+.program-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.program-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:0}
+.program input:not([type=checkbox]),.program select{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.program-check{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin:12px 0}
+.program-output{border-left:2px solid var(--accent);padding-left:12px;font:500 15px var(--mono);line-height:1.7}
+.program-lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
+.program-lookup label{grid-column:1/-1;font-size:14px}
+.program .src{display:inline-block;margin:8px 16px 0 0}
+.dc-pool-controls{display:flex;flex-direction:column;gap:4px;max-width:230px;font-size:13px}
+.dc-pool-controls select{max-width:100%;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:5px;font:inherit}
+@media(max-width:720px){.program-grid{grid-template-columns:1fr;gap:10px}.program-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-pool-controls{max-width:100%}.program-lookup{grid-template-columns:minmax(0,1fr)}.program h2{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -277,6 +295,40 @@ tr.next td{color:var(--muted);font-style:italic}
 
   <div class="card err" id="err" hidden></div>
 
+  <section class="card program" id="program-updates" aria-labelledby="program-title">
+  <h2 id="program-title" data-p="title"></h2>
+  <p class="dim" data-p="date"></p>
+  <div class="program-grid">
+    <div><b data-p="liveTitle"></b><p data-p="live"></p></div>
+    <div><b data-p="collateralTitle"></b><p data-p="collateral"></p></div>
+    <div><b data-p="streakTitle"></b><p data-p="streak"></p></div>
+  </div>
+  <p class="dim" data-p="stack"></p>
+  <details class="program-fold"><summary data-p="calculate"></summary>
+    <p class="dim" data-p="scenario"></p>
+    <div class="program-fields">
+      <label><span data-p="share"></span><input id="p-share" type="number" min="0" max="100" step="any" value="0"></label>
+      <label><span data-p="count"></span><input id="p-n" type="number" min="0" max="10000" step="1" value="0"></label>
+      <label><span data-p="tier"></span><select id="p-tier"><option value="0">0</option><option value="1">T1</option><option value="2">T2</option><option value="3">T3</option><option value="4">T4</option></select></label>
+      <label><span data-p="volume"></span><input id="p-volume" type="number" min="0" max="1000000000000" step="any" value="0"></label>
+    </div>
+    <label class="program-check"><input id="p-paid" type="checkbox"><span data-p="paid"></span></label>
+    <label class="program-check"><input id="p-missed" type="checkbox"><span data-p="missed"></span></label>
+    <p id="p-output" class="program-output" role="status" aria-live="polite"></p>
+    <p class="dim" data-p="shareNote"></p>
+    <p class="dim" data-p="tierNote"></p>
+    <div class="tw"><table><thead><tr><th>n</th><th>T1 · $2k</th><th>T2 · $10k</th><th>T3 · $50k</th><th>T4 · $500k</th></tr></thead><tbody id="p-table"></tbody></table></div>
+  </details>
+  <details class="program-fold"><summary data-p="check"></summary>
+    <p class="dim" data-p="readOnly"></p>
+    <form id="p-streak-form" class="program-lookup"><label for="p-wallet" data-p="wallet"></label><input id="p-wallet" placeholder="0x..." autocomplete="off" spellcheck="false" pattern="0x[a-fA-F0-9]{40}" required maxlength="42"><button class="btn" id="p-fetch" data-p="fetch" type="submit"></button></form>
+    <p id="p-streak-status" role="status" aria-live="polite"></p>
+  </details>
+  <p class="dim" data-p="fundingChange"></p>
+  <a class="src" href="https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points" target="_blank" rel="noopener" data-p="source"></a>
+  <a class="src" href="https://t.me/lighter_announcements/520" target="_blank" rel="noopener" data-p="announcement"></a>
+</section>
+
   <section class="card thisweek" id="funding-link">
     <h2 data-t="fundingTitle">Funding / Hedge Boost</h2>
     <p class="dim" data-t="fundingNote">Fixed weekly directions have been removed. See each coin's hourly funding comparison and 24-hour history in the scanner.</p>
@@ -286,11 +338,11 @@ tr.next td{color:var(--muted);font-style:italic}
   </section>
 
   <section class="card dropcalc" id="drop" aria-labelledby="drop-title">
-    <div class="dc-heading"><div><h2 id="drop-title" data-drop-text="title">Drop calculator</h2><p data-drop-text="intro">Estimate your weekly points in LIT and dollars.</p></div><span class="dc-pool" data-drop-text="pool">Reward pool · 11,000,000 LIT</span></div>
+    <div class="dc-heading"><div><h2 id="drop-title" data-drop-text="title">Drop calculator</h2><p data-drop-text="intro">Estimate your weekly points in LIT and dollars.</p></div><label class="dc-pool-controls"><span data-drop-text="pool">Scenario reward pool, LIT</span><select id="d-pool"><option value="11000000">11 000 000 LIT</option><option value="6000000">6 000 000 LIT</option></select></label></div>
     <div class="dc-forecast">
       <div class="dc-forecast-toggle">
       <label class="dc-check" for="d-forecast"><input id="d-forecast" type="checkbox" checked aria-controls="d-forecast-controls d-timeline"><span data-drop-text="forecastMode">Calculate total points by week</span></label>
-      <p class="dc-hint dc-forecast-note" data-drop-text="liveNote">Live points are not included in this calculation.</p>
+      <p class="dc-hint dc-forecast-note" data-drop-text="liveNote">Live Points excluded. No new accrual from Dec 25.</p>
       </div>
       <div id="d-forecast-controls" class="dc-forecast-controls">
         <div class="dc-date-field"><label for="d-until" data-drop-text="until">Forecast through</label><input id="d-until" type="date" min="2026-12-04" max="2027-08-31" value="2027-08-31"><p id="d-forecast-error" class="dc-invalid" role="status" hidden></p></div>
@@ -322,7 +374,7 @@ tr.next td{color:var(--muted);font-style:italic}
         <div class="dc-metrics"><div><span data-drop-text="tokens">Your LIT</span><output id="d-tokens">—</output></div><div><span data-drop-text="perPoint">Value per point</span><output id="d-per-point">—</output></div><div><span data-drop-text="litPerPoint">LIT per point</span><output id="d-lit-per-point">—</output></div></div>
         <div class="dc-net" id="d-net-row" hidden><span data-drop-text="net">After your costs</span><output id="d-net">—</output></div>
         <p id="d-invalid" class="dc-invalid" role="status" hidden></p>
-        <p id="d-live-note" class="dc-live" data-drop-text="liveNote">Live points are not included in this calculation.</p>
+        <p id="d-live-note" class="dc-live" data-drop-text="liveNote">Live Points excluded. No new accrual from Dec 25.</p>
         <button type="button" class="btn" id="d-download" data-drop-text="download">Download card</button>
         <span id="d-export-status" class="dc-status" role="status"></span>
       </div>
@@ -330,7 +382,7 @@ tr.next td{color:var(--muted);font-style:italic}
     <details class="dc-fold dc-scenarios" id="d-scenario-fold"><summary><span data-drop-text="scenarios">Compare total-points scenarios</span></summary><div class="tw"><table><thead><tr><th data-drop-text="scenarioTotal">Total weekly points</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="tokens">Your LIT</th><th class="n" data-drop-text="estimate">Estimated value</th></tr></thead><tbody id="d-scenarios"></tbody></table></div></details>
     <details id="d-timeline" class="dc-timeline"><summary><span data-drop-text="timeline">Weekly history and forecast</span><span id="d-timeline-count"></span></summary><p class="dc-hint" data-drop-text="timelineHint">Friday drops through the selected date. Confirmed history is separate from the forecast.</p><div class="dc-timeline-scroll"><table><thead><tr><th data-drop-text="date">Date</th><th data-drop-text="status">Status</th><th class="n" data-drop-text="weeklyDrop">Weekly drop</th><th class="n" data-drop-text="runningTotal">Total points issued</th><th class="n" data-drop-text="litPerPoint">LIT per point</th><th class="n" data-drop-text="perPoint">Value per point</th><th class="n" data-drop-text="estimate">Estimated drop value</th></tr></thead><tbody id="d-weekly-rows"></tbody></table></div></details>
     <details class="dc-fold dc-help" id="d-help"><summary><span data-drop-text="how">How the estimate works</span></summary><p class="dc-hint" data-drop-text="assumption">Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.</p><p class="dc-hint" id="d-forecast-explainer" data-drop-text="forecastHint">Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.</p><p class="dc-hint" id="d-forecast-snapshot"></p><p class="dc-hint" data-drop-text="costHint">Enter spread costs, fees and funding to see the result after costs.</p></details>
-    <span class="wm">PerpHedge · v2.9.15</span>
+    <span class="wm">PerpHedge · v2.9.16</span>
   </section>
 
   <section class="follow">
@@ -356,7 +408,7 @@ tr.next td{color:var(--muted);font-style:italic}
 
   <section class="card">
     <h2 data-t="cpp">Cost per point</h2>
-    <div id="w17-result" class="w17-result"></div>
+    <div id="latest-result" class="w17-result"></div><details class="program-fold"><summary><span data-t="historyW17">W17 archive and cost bases</span></summary><div id="w17-result" class="w17-result"></div></details>
     <div class="tw"><table>
       <thead><tr><th data-t="week">Week</th><th data-t="acc">Account type</th><th class="n" data-t="lw">Live → Weekly</th><th class="n" data-t="mult">Multiplier</th><th class="n" data-t="ppp">$ / point</th></tr></thead>
       <tbody id="ours"></tbody>
@@ -405,28 +457,9 @@ var T={ru:{
   yourtime:'your time', d:'d', h:'h', m:'m', usual:'usually within ~2h', comm:'Community median', range:'range', share:'Share your number ↗', nodata:'No data',
   copied:'✓ Copied', copy:'📋 Copy code', err:'Could not load data (points-data.json). Please refresh.'
 }};
-var RULES={en:[
-  ['Standard ↔ Standard = 0','No points when both sides of a trade are Standard accounts. One side must be Plus or Premium.'],
-  ['Hedge boost 2.5×','Weekly points only. From Dec 11, 00:00 UTC, each coin has its own direction determined at hour end. See Funding in the scanner. Matching the direction alone does not confirm 2.5x.'],
-  ['Partial hedge counts','$100 on RH hedged with $50 on Core = 1.75× boost. Equal or larger Core position = full 2.5×.'],
-  ['Mobile boost 1× → 2×','Linear by the share of your volume placed from the Robinhood Wallet app. Applies to live and weekly points.'],
-  ['Collateral boost','Live points also accrue for holding assets other than USDG as collateral and margin (docs: Live & Weekly Points). On Nov 13 Lighter said this boost continues.'],
-  ['Market boosts','Earnings boost for weekly points when the company reports during the week. Pre-IPO and new listings may be boosted too.'],
-  ['Referral','Referred traders get +10% weekly points; the referrer gets 10% of their points. Code PERPHEDGE.'],
-  ['Week = Fri → Thu','Weekly points cover Friday (incl.) to Thursday (incl.) and are dropped every Friday.'],
-  ['Banned','Wash trading, sybil, referral abuse, automated or artificial participation — points can be cut, even retroactively.',1]
-],ru:[
-  ['Standard ↔ Standard = 0','Сделки, где обе стороны — Standard, поинтов не дают. Хотя бы одна сторона должна быть Plus или Premium.'],
-  ['Хедж-буст 2.5×','Только недельные поинты. С 11.12, 03:00 МСК направление каждой монеты определяется на конец часа. Смотрите Funding в сканере. Одного совпадения направления недостаточно для подтверждения 2.5x.'],
-  ['Частичный хедж тоже считается','$100 на RH и $50 хеджа на Core = буст 1.75×. Позиция на Core такая же или больше — полный 2.5×.'],
-  ['Мобильный буст 1× → 2×','Линейно по доле объёма, отправленного из приложения Robinhood Wallet. Действует на лайв и недельные.'],
-  ['Буст за залог','Лайв-поинты начисляются и за то, что в залоге и марже лежат активы кроме USDG (документация, раздел Live & Weekly Points). 13.11 Lighter написал, что буст продолжается.'],   // v1.5
-  ['Бусты рынков','Буст за отчёты к недельным, если компания отчитывается на этой неделе. Pre-IPO и новые листинги тоже могут быть с бустом.'],
-  ['Рефералка','Приглашённые получают +10% к недельным, пригласивший — 10% их поинтов. Код PERPHEDGE.'],
-  ['Неделя = пт → чт','Недельные считаются с пятницы по четверг включительно, раздача каждую пятницу.'],
-  ['Запрещено','Wash trading, sybil, абуз рефералки, автоматическое или искусственное участие — поинты могут урезать, в том числе задним числом.',1]
-]};
+var RULES={"en":[["Live Points stopped","No new Live Points accrue from Dec 25, 2026. Existing balances remain."],["Standard-to-Standard = 0","This activity earns no points and does not qualify for the streak."],["Hourly hedge: up to 2.5x","Long the lower funding venue, short the higher, determined per coin at hour end. Equal rates give no hedge boost. Only weekly points."],["Partial hedge","A $100 RH position hedged by $50 on Core gives 1.75x; equal or larger opposing Core position gives 2.5x when eligible."],["Collateral: up to 1.5x","Margin-enabled Stock Tokens in unified mode, measured continuously while holding a cross-margin position. Full boost at 40% LTV-weighted share, linear below."],["Streak: up to 2.5x","Eligible weekly volume from $2k. Tiers move by at most one per week. Boost earned this week applies next week. Standard capped at T3, up to 1.8x."],["Mobile: 1x to 2x","Linear by the share of orders placed from Robinhood Wallet. The Wallet fee tier is 5 bps on RH until you switch tiers; it can also affect web/API orders."],["Market and referral boosts","Earnings, pre-IPO and new-market boosts may apply. Referred traders get +10% weekly points; referrers receive 10% of referrals' points."],["Friday to Thursday","Weeks start Friday 00:00 UTC. Boosts stack multiplicatively; official eligibility determines actual points."],["Excluded activity","Artificial trading, self-trading, sybil and referral abuse may lead to points being removed, including retroactively.",1]],"ru":[["Live Points остановлены","С 25.12.2026 новые Live Points не начисляются. Накопленные остаются в аккаунте."],["Standard-to-Standard = 0","Такой оборот не дает поинтов и не входит в Streak."],["Почасовой хедж: до 2.5x","Лонг на площадке с меньшим funding, шорт с большим. Направление каждой монеты на конец часа. Равные ставки не дают хедж-буст. Только недельные поинты."],["Частичный хедж","$100 на RH и $50 встречной позиции на Core дают 1.75x; равный или больший Core дает 2.5x при выполнении условий."],["Залог: до 1.5x","Stock Tokens с включенной маржой в unified mode, непрерывно при открытой cross-позиции. Полный буст при 40% доле по LTV, ниже линейно."],["Streak: до 2.5x","От $2k подходящего оборота за неделю. Тир меняется максимум на один за неделю. Заработанный множитель действует на следующей неделе. Standard ограничен T3, до 1.8x."],["Мобильный буст: от 1x до 2x","По доле заявок из Robinhood Wallet. Тир Wallet берет 5 б.п. на RH до смены тира, в том числе для сделок через сайт/API."],["Рынки и рефералы","Бусты за отчеты, pre-IPO и новые листинги могут действовать. Приглашенные получают +10% недельных поинтов, пригласившие 10% поинтов рефералов."],["Пятница - четверг","Неделя с пятницы 00:00 UTC (03:00 МСК). Бусты перемножаются, итоговое начисление определяет Lighter."],["Исключенная активность","Искусственные сделки, self-trade, sybil и абуз рефералов могут привести к снятию поинтов, в том числе задним числом.",1]]};
 Object.assign(T.ru,{
+  historyW17:'Архив W17 и базы себестоимости',
   fundingTitle:'Funding / Hedge Boost',
   fundingNote:'Фиксированные направления на неделю убраны. Почасовое сравнение funding каждой монеты и история за 24 часа находятся в сканере.',
   fundingOpen:'Открыть funding и историю 24 часов',
@@ -516,6 +549,12 @@ function tick(){
 
 
 // Published W17 figures are a dated user snapshot, not live API counters.
+function renderLatestResult(){
+  var d=DATA&&DATA.latest_account_snapshot,x=DATA&&DATA.our_results.find(function(x){return x.week_id==='W19';}),node=document.getElementById('latest-result');if(!d||!x||!node)return;
+  var ru=LANG==='ru',money=function(v){return '$'+v.toLocaleString(ru?'ru-RU':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  node.innerHTML='<h3>'+(ru?'W19 · 18.12 - 25.12 · итог':'W19 · Dec 18 - Dec 25 · final')+'</h3><p>Live '+x.live+' · '+(ru?'недельный drop ':'weekly drop ')+x.weekly+' · '+(ru?'итог интерфейса ':'displayed total ')+x.total.toFixed(2)+'</p><p><b>'+money(x.full_cost)+' · '+money(x.usd_per_point)+' / '+(ru?'поинт':'point')+'</b></p><p class="dim">'+(ru?'Полный балансовый расход с переоценкой открытых позиций; личный вывод $50 исключен. Включает $4.03 неклассифицированного оттока. Цена делится на все показанные поинты, включая реферальные; это не расход только собственных сделок.':'Full balance-based cost including open-position revaluation; the $50 personal withdrawal is excluded. Includes $4.03 of unclassified outflow. Price uses all displayed points including referrals; it is not the cost of own trading alone.')+'</p><p class="dim">'+(ru?'Снимок 25.12: всего ':'Dec 25 snapshot: total ')+d.total_points+' · rank '+d.rank+'. '+(ru?'Это исторические счетчики, не live. W20 +0.535 не входит в W19.':'These are historical counters, not live. W20 +0.535 is excluded from W19.')+'</p>';
+}
+
 function renderW17(){
  var x=DATA&&DATA.our_results&&DATA.our_results.find(function(x){return x.week_id==='W17';}),el=document.getElementById('w17-result');if(!x||!el)return;
  var ru=LANG==='ru',money=function(n){return '$'+Number(n).toLocaleString(ru?'ru-RU':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});};
@@ -524,7 +563,7 @@ function renderW17(){
 
 function render(){
   if(!DATA) return;
-  var D=DATA, tw=D.this_week||{}; renderW17();
+  var D=DATA, tw=D.this_week||{}; renderW17();renderLatestResult();
   document.getElementById('upd').textContent=D.updated?fd(D.updated):'—';
   if(safeUrl(D.docs_url)) document.getElementById('docs').href=D.docs_url;
   // пул: график + таблица
@@ -537,7 +576,7 @@ function render(){
     rows.push('<tr class="'+(isNext?'next':'')+'"><td style="white-space:nowrap">'+fd(x.date,{day:'numeric',month:'short',timeZone:'UTC'})+'</td>'+
       '<td class="n">'+(val==null?'—':(isNext?'~':'')+Math.round(val).toLocaleString(LOCALE()))+'</td>'+
       '<td class="n">'+(isNext?'<span class="dim">'+t('est')+'</span>':dlt==null?'—':'<span class="d">'+(dlt>=0?'+':'')+k(dlt)+'</span>')+'</td>'+
-      '<td>'+(isNext?t('expected'):esc(x.note||''))+'</td>'+
+      '<td>'+(isNext?t('expected'):esc(LANG==='ru'?(x.note_ru||x.note||''):(x.note||'')))+'</td>'+
       '<td>'+(src?'<a href="'+esc(src)+'" target="_blank" rel="noopener">'+t('post')+'</a>':'')+'</td></tr>');
     if(!isNext) prev=x.pool;
   });
@@ -548,7 +587,7 @@ function render(){
   var f2=function(v,p){ return v==null?'<span class="dim">'+t('pending')+'</span>':(p||'')+(+v).toLocaleString(LOCALE(),{maximumFractionDigits:2}); };
   document.getElementById('ours').innerHTML=(D.our_results||[]).map(function(x){
     var lw=x.live==null&&x.weekly==null?'<span class="dim">'+t('pending')+'</span>':f2(x.live)+' → '+f2(x.weekly);
-    return '<tr><td style="white-space:nowrap">'+esc(x.week)+'</td><td>'+esc(x.account)+'</td><td class="n">'+lw+'</td><td class="n">'+(x.multiplier==null?'—':'×'+(+x.multiplier).toLocaleString(LOCALE(),{minimumFractionDigits:2,maximumFractionDigits:2}))+'</td><td class="n">'+(x.usd_per_point==null?'—':'$'+(+x.usd_per_point).toFixed(2)+(x.week_id==='W17'?'<small class="cost-basis">'+(LANG==='ru'?'полный учет':'full accounting')+'</small>':''))+'</td></tr>';
+    return '<tr><td style="white-space:nowrap">'+esc(x.week)+'</td><td>'+esc(x.account)+'</td><td class="n">'+lw+'</td><td class="n">'+(x.multiplier==null?'—':'×'+(+x.multiplier).toLocaleString(LOCALE(),{minimumFractionDigits:2,maximumFractionDigits:2}))+'</td><td class="n">'+(x.usd_per_point==null?'—':'$'+(+x.usd_per_point).toFixed(2)+(x.full_cost!=null?'<small class="cost-basis">'+(LANG==='ru'?'полный учет':'full accounting')+'</small>':''))+'</td></tr>';
   }).join('')||'<tr><td colspan="5" class="dim">'+t('nodata')+'</td></tr>';
   var c=D.community_cpp, sh=safeUrl(D.share_post_url);
   document.getElementById('comm').innerHTML=(c?'<span>'+t('comm')+':</span> <span class="big">$'+(+c.median).toFixed(2)+'</span><span class="dim">'+t('range')+' $'+(+c.min).toFixed(2)+'–'+(+c.max).toFixed(2)+', n = '+esc(c.n)+(c.source?' · '+esc(c.source):'')+'</span>':'')+
@@ -590,20 +629,22 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
   var $=function(id){return document.getElementById(id);};
   var words={
     ru:{nav:'Калькулятор дропа',title:'Калькулятор дропа',intro:'Оцените свои недельные поинты в LIT и долларах.',pool:'Пул наград · 11 000 000 LIT',points:'Ваши недельные поинты',price:'Цена LIT, $',current:'Подставить текущую цену LIT',total:'Всего недельных поинтов у всех',cost:'Ваши затраты, $ · необязательно',costHint:'Укажите затраты на спреды, комиссии и фандинг, чтобы увидеть результат после расходов.',estimate:'Оценка стоимости дропа',tokens:'Ваши LIT',perPoint:'Стоимость поинта',litPerPoint:'LIT за поинт',net:'За вычетом ваших затрат',liveNote:'Live-поинты в расчёте не учитываются.',assumption:'Сценарная оценка: пул распределяется пропорционально недельным поинтам. Общее число поинтов и цена LIT задаются вами; итоговое распределение может отличаться.',download:'Скачать карточку',scenarios:'Сравнение сценариев по общему числу поинтов',scenarioTotal:'Всего недельных поинтов',selected:'ваш сценарий',invalid:'Проверьте значения: поинты и затраты не могут быть отрицательными, а общее число поинтов должно быть не меньше ваших и больше нуля.',loading:'Получаю цену LIT…',priceError:'Цена недоступна. Можно ввести её вручную.',priceReady:'Цена LIT из публичного API Lighter · ',downloadError:'Не удалось скачать карточку. Попробуйте ещё раз.'},
-    en:{nav:'Drop calculator',title:'Drop calculator',intro:'Estimate your weekly points in LIT and dollars.',pool:'Reward pool · 11,000,000 LIT',points:'Your weekly points',price:'LIT price, $',current:'Use current LIT price',total:"All participants’ weekly points",cost:'Your costs, $ · optional',costHint:'Enter spread costs, fees and funding to see the result after costs.',estimate:'Estimated drop value',tokens:'Your LIT',perPoint:'Value per point',litPerPoint:'LIT per point',net:'After your costs',liveNote:'Live points are not included in this calculation.',assumption:'Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.',download:'Download card',scenarios:'Compare total-points scenarios',scenarioTotal:'Total weekly points',selected:'your scenario',invalid:'Check the values: points and costs cannot be negative, and total points must be positive and at least as large as your points.',loading:'Loading LIT price…',priceError:'Price unavailable. You can enter it manually.',priceReady:'LIT price from the public Lighter API · ',downloadError:'Could not download the card. Please try again.'}
+    en:{nav:'Drop calculator',title:'Drop calculator',intro:'Estimate your weekly points in LIT and dollars.',pool:'Scenario reward pool, LIT',points:'Your weekly points',price:'LIT price, $',current:'Use current LIT price',total:"All participants’ weekly points",cost:'Your costs, $ · optional',costHint:'Enter spread costs, fees and funding to see the result after costs.',estimate:'Estimated drop value',tokens:'Your LIT',perPoint:'Value per point',litPerPoint:'LIT per point',net:'After your costs',liveNote:'Live Points excluded. No new accrual from Dec 25.',assumption:'Scenario estimate: the pool is split proportionally across weekly points. Total points and the LIT price are your assumptions; the final allocation may differ.',download:'Download card',scenarios:'Compare total-points scenarios',scenarioTotal:'Total weekly points',selected:'your scenario',invalid:'Check the values: points and costs cannot be negative, and total points must be positive and at least as large as your points.',loading:'Loading LIT price…',priceError:'Price unavailable. You can enter it manually.',priceReady:'LIT price from the public Lighter API · ',downloadError:'Could not download the card. Please try again.'}
   };
   Object.assign(words.ru,{forecastMode:'Рассчитать общее количество по неделям',until:'Рассчитать по дату включительно',weeklyStep:'Каждая следующая раздача на 5 000 поинтов больше',forecastHint:'Будущие раздачи — прогноз. Пул 11 млн LIT и ваши поинты остаются фиксированными; общее количество поинтов растёт.',timeline:'По неделям: история и прогноз',timelineHint:'Пятничные раздачи не позднее выбранной даты. Подтверждённая история отделена от прогноза.',date:'Дата',status:'Статус',weeklyDrop:'Раздача поинтов',runningTotal:'Всего выпущено',fact:'Факт',forecast:'Прогноз',confirmed:'Уже выдано',pointsUnit:'поинтов',drops:'раздач',lastDrop:'Последняя подтверждённая раздача',dateError:'Выберите дату от последней подтверждённой раздачи до 31 августа 2027 года.',historyMissing:'Нет подтверждённой истории для прогноза.',through:'Прогноз по',historyRows:'факт',forecastRows:'прогноз'});
   Object.assign(words.en,{forecastMode:'Calculate total points by week',until:'Include drops through',weeklyStep:'Each weekly drop grows by 5,000 points',forecastHint:'Future drops are a forecast. The 11M LIT pool and your points stay fixed; the total points grow.',timeline:'Weekly history and forecast',timelineHint:'Friday drops through the selected date. Confirmed history is separate from the forecast.',date:'Date',status:'Status',weeklyDrop:'Weekly drop',runningTotal:'Total points issued',fact:'Confirmed',forecast:'Forecast',confirmed:'Already issued',pointsUnit:'points',drops:'drops',lastDrop:'Last confirmed drop',dateError:'Choose a date from the last confirmed drop through 31 August 2027.',historyMissing:'No confirmed history is available for this forecast.',through:'Forecast through',historyRows:'confirmed',forecastRows:'forecast'});
   Object.assign(words.ru,{forecastMode:'Прогноз по неделям',current:'Текущая цена',scenarios:'Другие сценарии',how:'Как считается'});
   Object.assign(words.en,{forecastMode:'Weekly forecast',current:'Current price',scenarios:'Other scenarios',how:'How it is calculated'});
+  Object.assign(words.ru,{pool:'Сценарный пул наград, LIT',liveNote:'Live Points не учтены. С 25.12 новые не начисляются.',forecastHint:'Будущие раздачи и рост +5 000 в неделю - ваше допущение, не обещание Lighter. 25.12 пул не вырос. Выбранный пул LIT и ваши поинты фиксированы; общее число поинтов растет.',assumption:'Сценарий: выбранные 11 млн или 6 млн LIT делятся на недельные поинты. Окончательный пул, даты распределения и учет накопленных Live Points не подтверждены. Их общий объем неизвестен, поэтому это не прогноз реального дропа.',weeklyStep:'Сценарий: +5 000 к каждой будущей раздаче',intro:'Сценарная оценка недельных поинтов в LIT и долларах.'});
+  Object.assign(words.en,{pool:'Scenario reward pool, LIT',liveNote:'Live Points excluded. No new accrual from Dec 25.',forecastHint:'Future drops and +5,000 weekly growth are assumptions, not a Lighter commitment. The Dec 25 pool did not grow. The selected LIT pool and your points stay fixed while total points grow.',assumption:'Scenario: the selected 11M or 6M LIT pool is divided across weekly points. The final pool, allocation dates and treatment of retained Live Points are unconfirmed. Their total is unknown, so this is not a prediction of the actual drop.',weeklyStep:'Scenario: +5,000 per future drop',intro:'Scenario estimate of weekly points in LIT and dollars.'});
   function language(){return document.documentElement.lang==='ru'?'ru':'en';}
   function tr(key){return words[language()][key];}
   function num(v,d){return v.toLocaleString(language()==='ru'?'ru-RU':'en-GB',{maximumFractionDigits:d==null?2:d});}
   function money(v){return (v<0?'−':'')+'$'+num(Math.abs(v),2);}
   function fine(v){return num(v,v>0&&v<.001?10:v>0&&v<1?6:4);}
-  var fields={points:$('d-points'),price:$('d-price'),total:$('d-total'),cost:$('d-cost')};
+  var fields={points:$('d-points'),price:$('d-price'),total:$('d-total'),cost:$('d-cost'),pool:$('d-pool')};
   var priceStatus='',priceAt='',exportError=false,last=null;
-  var WEEK=7*864e5,END='2027-08-31',history=normalize([{"date":"2026-08-21","pool":65000},{"date":"2026-08-28","pool":70000},{"date":"2026-09-04","pool":75000},{"date":"2026-09-11","pool":80000},{"date":"2026-09-18","pool":85000},{"date":"2026-09-25","pool":90000},{"date":"2026-10-02","pool":95000},{"date":"2026-10-09","pool":100000},{"date":"2026-10-16","pool":105000},{"date":"2026-10-23","pool":110000},{"date":"2026-10-30","pool":115000},{"date":"2026-11-06","pool":120000},{"date":"2026-11-13","pool":125000},{"date":"2026-11-20","pool":130000},{"date":"2026-11-27","pool":135000},{"date":"2026-12-04","pool":140000},{"date":"2026-12-11","pool":145000}]),projection=null,manualTotal=fields.total.value;
+  var WEEK=7*864e5,END='2027-08-31',history=normalize([{"date":"2026-08-21","pool":65000},{"date":"2026-08-28","pool":70000},{"date":"2026-09-04","pool":75000},{"date":"2026-09-11","pool":80000},{"date":"2026-09-18","pool":85000},{"date":"2026-09-25","pool":90000},{"date":"2026-10-02","pool":95000},{"date":"2026-10-09","pool":100000},{"date":"2026-10-16","pool":105000},{"date":"2026-10-23","pool":110000},{"date":"2026-10-30","pool":115000},{"date":"2026-11-06","pool":120000},{"date":"2026-11-13","pool":125000},{"date":"2026-11-20","pool":130000},{"date":"2026-11-27","pool":135000},{"date":"2026-12-04","pool":140000},{"date":"2026-12-11","pool":145000},{"date":"2026-12-18","pool":150000},{"date":"2026-12-25","pool":150000}]),projection=null,manualTotal=fields.total.value;
   function iso(ts){return new Date(ts).toISOString().slice(0,10);}
   function dateStamp(value){if(!/^\d{4}-\d\d-\d\d$/.test(value))return NaN;var n=Date.parse(value+'T00:00:00Z');return Number.isFinite(n)&&iso(n)===value?n:NaN;}
   function dateText(value){return new Date(value+'T00:00:00Z').toLocaleDateString(language()==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
@@ -644,8 +685,8 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     Object.keys(fields).forEach(function(k){
       var e=fields[k],raw=e.value.trim();
       v[k]=k==='cost'&&raw===''?0:Number(raw);
-      var good=(raw!==''||k==='cost')&&Number.isFinite(v[k])&&v[k]>=0&&v[k]<=Number(e.max);
-      if(k==='total')good=good&&v[k]>0;
+      var good=(raw!==''||k==='cost')&&Number.isFinite(v[k])&&v[k]>=0&&v[k]<=Number(e.max||1e12);
+      if(k==='total'||k==='pool')good=good&&v[k]>0;
       e.setAttribute('aria-invalid',String(!good));valid=valid&&good;
     });
     if(valid&&v.points>v.total){fields.total.setAttribute('aria-invalid','true');valid=false;}
@@ -662,7 +703,7 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     p.setAttribute('aria-valuetext',money(v.price));t.setAttribute('aria-valuetext',num(v.total,3));
   }
   function render(){
-    translate();projection=$('d-forecast').checked?project():null;
+    POOL=Number(fields.pool.value);translate();projection=$('d-forecast').checked?project():null;
     if(projection)fields.total.value=String(projection.total);
     last=read();if($('d-forecast').checked&&!projection)last=null;
     forecastView(last);
@@ -686,7 +727,7 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     if(typeof saved.forecast==='boolean')$('d-forecast').checked=saved.forecast;
     if(typeof saved.until==='string'&&Number.isFinite(dateStamp(saved.until))&&saved.until>=history[history.length-1].date&&saved.until<=END)$('d-until').value=saved.until;
     if(typeof saved.manualTotal==='string'&&Number.isFinite(Number(saved.manualTotal))&&Number(saved.manualTotal)>=1&&Number(saved.manualTotal)<=1e12)manualTotal=saved.manualTotal;else manualTotal=fields.total.value;
-    if(!read()){fields.points.value='1000';fields.price.value='2';fields.total.value='2000000';fields.cost.value='';manualTotal='2000000';}
+    if(!read()){fields.points.value='1000';fields.price.value='2';fields.total.value='2000000';fields.cost.value='';fields.pool.value='11000000';manualTotal='2000000';}
   }}catch(e){}
   Object.keys(fields).forEach(function(k){fields[k].addEventListener('input',function(){if(k==='price')priceStatus='';if(k==='total'&&!$('d-forecast').checked)manualTotal=this.value;render();save();});});
   $('d-price-range').addEventListener('input',function(){fields.price.value=this.value;priceStatus='';render();save();});
@@ -726,7 +767,7 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
       ctx.fillStyle='#e4ece8';ctx.font='30px sans-serif';ctx.fillText(tr('tokens')+': '+fine(v.tokens)+' LIT',76,365);
       ctx.font='23px sans-serif';ctx.fillText(tr('perPoint')+': $'+fine(v.perPoint),76,414);
       ctx.fillStyle='#8a9a93';ctx.font='21px sans-serif';ctx.fillText(tr('total')+': '+num(v.total,3),76,462);
-      ctx.fillText(tr('price')+': '+num(v.price,6)+'  ·  11 000 000 LIT',76,500);
+      ctx.fillText(tr('price')+': '+num(v.price,6)+'  ·  '+num(v.pool,0)+' LIT',76,500);
       if(v.costSet){ctx.fillStyle=v.net<0?'#ff6b57':'#77b1ff';ctx.font='600 26px sans-serif';ctx.fillText(tr('net')+': '+money(v.net),76,553);}
       if(projection){ctx.fillStyle='#9baec8';ctx.font='20px sans-serif';ctx.fillText(tr('through')+' '+dateText(projection.until),76,586);}
       ctx.fillStyle='#e4ece8';ctx.font='24px sans-serif';ctx.fillText(tr('liveNote'),76,615);
@@ -736,6 +777,67 @@ fetch('points-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(
     }catch(e){exportError=true;translate();}
   };
   render();
+})();
+
+/* Scenario helpers only. Eligibility and actual weekly points come from Lighter. */
+const ProgramRules=(()=>{
+  const table=[[1.05,null,null,null],[1.10,1.15,null,null],[1.15,1.25,1.40,null],[1.20,1.35,1.60,2],[1.22,1.38,1.64,2.1],[1.24,1.41,1.68,2.2],[1.26,1.44,1.72,2.3],[1.30,1.50,1.80,2.5]];
+  const number=v=>v==null||typeof v==='boolean'||String(v).trim()===''?null:Number.isFinite(Number(v))?Number(v):null;
+  function collateral(share){share=number(share);return share==null||share<0||share>100?null:1+.5*Math.min(share/40,1);}
+  function streak({n,tier,volume,paid,missed=false}){
+    n=number(n);tier=number(tier);volume=number(volume);
+    if(n==null||tier==null||volume==null||!Number.isInteger(n)||!Number.isInteger(tier)||n<0||tier<0||tier>4||volume<0)return null;
+    // A prior missed week must already have been reflected in n and tier.
+    if(volume<2000){const count=missed?0:Math.max(n-1,0);return {n:count,tier:count?1:0,boost:count?table[Math.min(count,8)-1][0]:1,missed:true};}
+    let qualified=volume>=500000?4:volume>=50000?3:volume>=10000?2:1;
+    if(!paid)qualified=Math.min(qualified,3);
+    let next=Math.max(tier-1,Math.min(qualified,tier+1));next=Math.max(next,1);
+    if(!paid)next=Math.min(next,3);
+    const count=n+1,boost=table[Math.min(count,8)-1][next-1];
+    if(boost==null)return null; // Reject inconsistent or unreachable prior states.
+    return {n:count,tier:next,boost,missed:false};
+  }
+  return {table,number,collateral,streak};
+})();
+
+(()=>{
+  const $=id=>document.getElementById(id),en=()=>document.documentElement.lang==='en';
+  const text={ru:{title:'Новые правила поинтов',date:'Проверено 26 декабря 2026. Изменения программы от 25 декабря.',liveTitle:'Live Points остановлены',live:'С 25.12 новые Live Points не начисляются. Ранее заработанные остаются в аккаунте.',collateralTitle:'Залог: до 1.5x',collateral:'Stock Tokens с включенной маржой в unified mode. Полный буст при 40% доле залога, взвешенной по LTV, пока открыта cross-позиция.',streakTitle:'Streak: до 2.5x',streak:'От $2 000 подходящего оборота за неделю. Пороги T1/T2/T3/T4: $2k/$10k/$50k/$500k. Для Standard максимум T3: до 1.8x.',stack:'Бусты перемножаются. Хедж до 2.5x сохраняется: направление определяется по funding на конец каждого часа, равные ставки не дают хедж-буст. Standard-to-Standard не дает поинтов и не входит в Streak.',calculate:'Рассчитать залоговый буст и следующий Streak',scenario:'Ручной сценарий, не расчет фактически начисленных поинтов. Текущий Streak берите из Lighter или проверки по адресу ниже. Новый множитель Streak применяется к следующей неделе.',share:'Доля Stock Tokens по LTV, %',count:'Текущий счетчик n',tier:'Текущий эффективный тир',volume:'Подходящий оборот недели, $',paid:'Всю неделю только платный тир, без сделок или перехода на Standard',missed:'Предыдущая неделя тоже пропущена (для двух пропусков подряд)',shareNote:'Доля измеряется Lighter непрерывно при открытой cross-позиции. Вводится уже взвешенная по LTV доля, не полная стоимость SPY / капитал. Изолированная позиция сама по себе не подходит. Снимок не подтверждает средний недельный буст.',tierNote:'Тир меняется не более чем на один за неделю. При первом пропуске тир сбрасывается до T1, n уменьшается на 1; два подряд обнуляют серию. Старые недели до запуска не добавляют Streak.',check:'Проверить мой Streak в Lighter',readOnly:'Публичный адрес, только чтение. Подключать кошелек не нужно. Данные запрашиваются после нажатия кнопки.',wallet:'Адрес L1-кошелька',fetch:'Проверить Streak',source:'Правила Lighter',announcement:'Анонс 25 декабря',fundingChange:'27.12 после обновления Core, запланированного на 13:00 UTC (16:00 МСК), меняется формула funding для рынков с multiplier ниже 1x. Сканер использует ставки API, историю сохраняет как факт. Момент развертывания может сдвинуться.',invalid:'Проверьте значения и текущий тир/n: такая комбинация недоступна.',collateralOut:'Залог сейчас, сценарий',streakOut:'Streak на следующую неделю',loading:'Запрашиваю Lighter...',error:'Не удалось получить подтвержденные данные Streak. Попробуйте позже. Это не нулевой Streak.',inactive:'Streak еще не активен для этого ответа API.',current:'Текущий Streak',projected:'Прогноз следующей недели по текущему обороту',eligible:'Подходящий оборот недели',observed:'Снимок',cap:'Standard ограничивает T4. Доступен максимум T3.',pending:'Прогноз отсутствует'},en:{title:'Updated points rules',date:'Checked December 26, 2026. Program changes announced December 25.',liveTitle:'Live Points stopped',live:'No new Live Points accrue from Dec 25. Previously earned Live Points remain in your account.',collateralTitle:'Collateral: up to 1.5x',collateral:'Margin-enabled Stock Tokens in unified mode. Full boost at a 40% LTV-weighted collateral share while holding an open cross-margin position.',streakTitle:'Streak: up to 2.5x',streak:'At least $2,000 eligible weekly volume. T1/T2/T3/T4 thresholds: $2k/$10k/$50k/$500k. Standard is capped at T3: up to 1.8x.',stack:'Boosts stack multiplicatively. The hedge boost of up to 2.5x remains: direction is set by funding at each hour end; equal rates give no hedge boost. Standard-to-Standard earns no points and does not count toward the streak.',calculate:'Estimate collateral boost and next streak',scenario:'Manual scenario, not an actual awarded-points calculation. Use your current streak from Lighter or the address lookup below. The new streak multiplier applies to the following week.',share:'LTV-weighted Stock Token share, %',count:'Current streak count n',tier:'Current effective tier',volume:'Eligible weekly volume, $',paid:'Fee-paying tiers throughout the week, with no Standard trades or tier changes',missed:'The previous week was also missed (two consecutive misses)',shareNote:'Lighter measures the share continuously while a cross-margin position is open. Enter the LTV-weighted share, not full SPY value / capital. An isolated position alone does not qualify. A snapshot does not confirm the weekly average boost.',tierNote:'The effective tier moves by at most one per week. One miss resets the tier to T1 and reduces n by 1; two consecutive misses reset the streak. Pre-launch weeks do not add to the streak.',check:'Look up my Lighter streak',readOnly:'Public address, read only. No wallet connection needed. Data is requested only when you click the button.',wallet:'L1 wallet address',fetch:'Check streak',source:'Lighter rules',announcement:'December 25 announcement',fundingChange:'After the Dec 27 Core deployment, scheduled for 13:00 UTC, the funding formula changes for markets with a multiplier below 1x. The scanner uses API rates and preserves actual settled history. Deployment timing may change.',invalid:'Check the values and current tier/n: this combination is unreachable.',collateralOut:'Collateral snapshot scenario',streakOut:'Streak for next week',loading:'Requesting Lighter...',error:'Could not obtain confirmed streak data. Try again later. This does not mean your streak is zero.',inactive:'Streak is not active in this API response yet.',current:'Active streak',projected:'Next-week projection at current volume',eligible:'Eligible volume this week',observed:'Snapshot',cap:'Standard caps T4. The maximum available tier is T3.',pending:'No projection available'}};
+  const tr=k=>text[en()?'en':'ru'][k],num=n=>Number(n).toLocaleString(en()?'en-GB':'ru-RU',{maximumFractionDigits:4});
+  let state=null,stamp=null,loading=false,error=false;
+  function draw(){
+    document.querySelectorAll('[data-p]').forEach(e=>e.textContent=tr(e.dataset.p));
+    const c=ProgramRules.collateral($('p-share').value),v=ProgramRules.streak({n:$('p-n').value,tier:$('p-tier').value,volume:$('p-volume').value,paid:$('p-paid').checked,missed:$('p-missed').checked});
+    const count=ProgramRules.number($('p-n').value),tier=Number($('p-tier').value);
+    const consistent=count===0?tier===0:count>0&&tier>0&&ProgramRules.table[Math.min(count,8)-1]?.[tier-1]!=null;
+    $('p-output').textContent=c==null||!v||!consistent?tr('invalid'):tr('collateralOut')+': '+num(c)+'x · '+tr('streakOut')+': '+num(v.boost)+'x (T'+v.tier+', n='+v.n+')';
+    $('p-table').innerHTML=ProgramRules.table.map((row,i)=>'<tr><td>'+(i===7?'8+':i+1)+'</td>'+row.map(x=>'<td>'+(x==null?'-':num(x)+'x')+'</td>').join('')+'</tr>').join('');
+    const out=$('p-streak-status');
+    if(loading){out.textContent=tr('loading');return;}if(error){out.textContent=tr('error');return;}if(!state){out.textContent='';return;}
+    const lines=[tr('observed')+': '+stamp.toLocaleString(en()?'en-GB':'ru-RU'),tr('current')+': '+num(state.boost)+'x (T'+state.tier+', n='+state.n+')',tr('eligible')+': $'+num(state.volume_usd)];
+    if(state.week_number===0)lines.push(tr('inactive'));
+    lines.push(state.projected?tr('projected')+': '+num(state.projected.boost)+'x (T'+state.projected.tier+', n='+state.projected.n+')':tr('pending'));
+    if(state.fee_gated)lines.push(tr('cap'));
+    out.textContent=lines.join(' · ');
+  }
+  for(const id of ['p-share','p-n','p-tier','p-volume','p-paid','p-missed'])$(id).addEventListener('input',draw);
+  $('p-wallet').addEventListener('input',()=>{state=null;error=false;draw();});
+  $('p-streak-form').addEventListener('submit',async e=>{
+    e.preventDefault();const address=$('p-wallet').value.trim();if(!/^0x[\da-f]{40}$/i.test(address))return;
+    state=null;loading=true;error=false;$('p-fetch').disabled=true;draw();
+    try{
+      let data=null;
+      for(const base of ['https://api.perphedge.com/rh','https://api.rh.lighter.xyz/api/v1']){
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+        try{const response=await fetch(base+'/rhStreak?l1_address='+encodeURIComponent(address),{signal:controller.signal,cache:'no-store'});if(!response.ok)throw Error('HTTP');const d=await response.json();
+          const validOutcome=o=>o&&Number.isInteger(o.n)&&o.n>=0&&Number.isInteger(o.tier)&&o.tier>=0&&o.tier<=4&&ProgramRules.number(o.boost)>=1&&ProgramRules.number(o.boost)<=2.5;
+          if(d.code!==200||!validOutcome(d)||ProgramRules.number(d.volume_usd)==null||Number(d.volume_usd)<0||!Number.isInteger(d.week_number)||d.projected!=null&&!validOutcome(d.projected)||d.l1_address?.toLowerCase()!==address.toLowerCase())throw Error('Invalid streak');data=d;break;
+        }catch{}finally{clearTimeout(timer);}
+      }
+      if(!data)throw Error('No data');if($('p-wallet').value.trim().toLowerCase()===address.toLowerCase()){state=data;stamp=new Date();}
+    }catch{error=true;}finally{loading=false;$('p-fetch').disabled=false;draw();}
+  });
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});draw();
 })();
 
 </script>
